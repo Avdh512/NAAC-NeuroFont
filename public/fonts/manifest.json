@@ -1,0 +1,186 @@
+{
+  "generatedAt": "2026-12-05T15:28:16.090Z",
+  "license": "SIL OFL 1.1",
+  "fonts": [
+    {
+      "id": "neurofont-reading",
+      "package": "@fontsource/atkinson-hyperlegible",
+      "weight": 400,
+      "woff2": "fonts/woff2/atkinson-hyperlegible-latin-400-normal.woff2",
+      "ttf": "fonts/ttf/atkinson-hyperlegible-latin-400-normal.ttf",
+      "bytes": 17208,
+      "sha256": "d64ba838ef5472bba248620ec4fd8b5aa7cf0db2908e0bb230600caf279ba7bc"
+    },
+    {
+      "id": "neurofont-reading",
+      "package": "@fontsource/atkinson-hyperlegible",
+      "weight": 700,
+      "woff2": "fonts/woff2/atkinson-hyperlegible-latin-700-normal.woff2",
+      "ttf": "fonts/ttf/atkinson-hyperlegible-latin-700-normal.ttf",
+      "bytes": 17524,
+      "sha256": "140e2bd25a7315c8a062508391426b0d8c3297400c947b8d847be28f73a199f0"
+    },
+    {
+      "id": "neurofont-literacy",
+      "package": "@fontsource/andika",
+      "weight": 400,
+      "woff2": "fonts/woff2/andika-latin-400-normal.woff2",
+      "ttf": "fonts/ttf/andika-latin-400-normal.ttf",
+      "bytes": 19208,
+      "sha256": "dd6bb7266c94cd2fc5d797886050e4bb17bf2375c26b3f28c8474018d8c81b73"
+    },
+    {
+      "id": "neurofont-literacy",
+      "package": "@fontsource/andika",
+      "weight": 700,
+      "woff2": "fonts/woff2/andika-latin-700-normal.woff2",
+      "ttf": "fonts/ttf/andika-latin-700-normal.ttf",
+      "bytes": 19472,
+      "sha256": "61c90acb5f966627a0970d5742df8d9a212c2528f88caeed3cb7832234c7ee99"
+    },
+    {
+      "id": "neurofont-flow",
+      "package": "@fontsource/lexend",
+      "weight": 400,
+      "woff2": "fonts/woff2/lexend-latin-400-normal.woff2",
+      "ttf": "fonts/ttf/lexend-latin-400-normal.ttf",
+      "bytes": 14476,
+      "sha256": "0601e0a909219a542cdd581e3f8f1ff8fb208978cbc9bca1c90df02fd8062bb1"
+    },
+    {
+      "id": "neurofont-flow",
+      "package": "@fontsource/lexend",
+      "weight": 600,
+      "woff2": "fonts/woff2/lexend-latin-600-normal.woff2",
+      "ttf": "fonts/ttf/lexend-latin-600-normal.ttf",
+      "bytes": 14856,
+      "sha256": "c3c291158a48c5172383ec8febb21ca64075b7c9d8413553683b254a247efdda"
+    },
+    {
+      "id": "neurofont-flow",
+      "package": "@fontsource/lexend",
+      "weight": 700,
+      "woff2": "fonts/woff2/lexend-latin-700-normal.woff2",
+      "ttf": "fonts/ttf/lexend-latin-700-normal.ttf",
+      "bytes": 14808,
+      "sha256": "52dcdaa127bac4a5ea4c39ee17a3f454ceacc18d9f2a45cc453eeab68d378588"
+    },
+    {
+      "id": "baseline-sans",
+      "package": "@fontsource/inter",
+      "weight": 400,
+      "woff2": "fonts/woff2/inter-latin-400-normal.woff2",
+      "ttf": "fonts/ttf/inter-latin-400-normal.ttf",
+      "bytes": 23664,
+      "sha256": "8909904ab6c872eb994093482a88a28eca2cd95912d7b6fecd72103b0dc07edc"
+    },
+    {
+      "id": "baseline-sans",
+      "package": "@fontsource/inter",
+      "weight": 700,
+      "woff2": "fonts/woff2/inter-latin-700-normal.woff2",
+      "ttf": "fonts/ttf/inter-latin-700-normal.ttf",
+      "bytes": 24356,
+      "sha256": "6f56409fd3d64bb85f7d070bce20749db2d66b6d63cec586cc22d1c761be2491"
+    },
+    {
+      "id": "neurofont-hindi",
+      "package": "@fontsource/noto-sans-devanagari",
+      "weight": 400,
+      "woff2": "fonts/woff2/noto-sans-devanagari-devanagari-400-normal.woff2",
+      "ttf": "fonts/ttf/noto-sans-devanagari-devanagari-400-normal.ttf",
+      "bytes": 50416,
+      "sha256": "f86f14cbd1004f5795689ee9cc70d5d87d915f5135b30283525c1c7b8f0eb192"
+    },
+    {
+      "id": "neurofont-hindi",
+      "package": "@fontsource/noto-sans-devanagari",
+      "weight": 600,
+      "woff2": "fonts/woff2/noto-sans-devanagari-devanagari-600-normal.woff2",
+      "ttf": "fonts/ttf/noto-sans-devanagari-devanagari-600-normal.ttf",
+      "bytes": 53716,
+      "sha256": "fcfcaacda204a9fc447b54adfef68815558c34ddf2975dd82662870a20df07dc"
+    },
+    {
+      "id": "hand-caveat",
+      "package": "@fontsource/caveat",
+      "weight": 400,
+      "woff2": "fonts/woff2/caveat-latin-400-normal.woff2",
+      "ttf": "fonts/ttf/caveat-latin-400-normal.ttf",
+      "bytes": 48836,
+      "sha256": "d0b7b931b8980049327e8f8f9ac264617c8200b8422d62e886473d3d9527bad3"
+    },
+    {
+      "id": "hand-caveat",
+      "package": "@fontsource/caveat",
+      "weight": 700,
+      "woff2": "fonts/woff2/caveat-latin-700-normal.woff2",
+      "ttf": "fonts/ttf/caveat-latin-700-normal.ttf",
+      "bytes": 51020,
+      "sha256": "15f9638095ad5ec9816f93d66805ca1a87e71dc5a76b596bfce1c78d4704c405"
+    },
+    {
+      "id": "hand-patrick",
+      "package": "@fontsource/patrick-hand",
+      "weight": 400,
+      "woff2": "fonts/woff2/patrick-hand-latin-400-normal.woff2",
+      "ttf": "fonts/ttf/patrick-hand-latin-400-normal.ttf",
+      "bytes": 23944,
+      "sha256": "ac5bc9033b2572bf84d39f7150c1634e37ed16e8dbee632d6d0bceac0bbf0199"
+    },
+    {
+      "id": "hand-shadows",
+      "package": "@fontsource/shadows-into-light",
+      "weight": 400,
+      "woff2": "fonts/woff2/shadows-into-light-latin-400-normal.woff2",
+      "ttf": "fonts/ttf/shadows-into-light-latin-400-normal.ttf",
+      "bytes": 16296,
+      "sha256": "2498c027559c4ae9a920e18e30031193148983e7ea195416d62c5d0ea2eaa3ac"
+    },
+    {
+      "id": "hand-indie",
+      "package": "@fontsource/indie-flower",
+      "weight": 400,
+      "woff2": "fonts/woff2/indie-flower-latin-400-normal.woff2",
+      "ttf": "fonts/ttf/indie-flower-latin-400-normal.ttf",
+      "bytes": 19508,
+      "sha256": "cb57752edc96294323252e8d84fa25f975943b2ef3e87b2c984b15ca935d7657"
+    },
+    {
+      "id": "hand-kalam",
+      "package": "@fontsource/kalam",
+      "weight": 400,
+      "woff2": "fonts/woff2/kalam-latin-400-normal.woff2",
+      "ttf": "fonts/ttf/kalam-latin-400-normal.ttf",
+      "bytes": 22336,
+      "sha256": "954410601a823f37e219f7930b7446f86afa15621326a7078d56fb9c910135cb"
+    },
+    {
+      "id": "hand-kalam",
+      "package": "@fontsource/kalam",
+      "weight": 400,
+      "woff2": "fonts/woff2/kalam-devanagari-400-normal.woff2",
+      "ttf": "fonts/ttf/kalam-devanagari-400-normal.ttf",
+      "bytes": 109320,
+      "sha256": "b79d6614aac600d3bf950ae2d6924f72725366d9b5cfb8e9ff88dbc5152044c0"
+    },
+    {
+      "id": "hand-kalam",
+      "package": "@fontsource/kalam",
+      "weight": 700,
+      "woff2": "fonts/woff2/kalam-latin-700-normal.woff2",
+      "ttf": "fonts/ttf/kalam-latin-700-normal.ttf",
+      "bytes": 22144,
+      "sha256": "252063af6ade8b9a744cde4ddad0fc21ea53b8ba711eed121a0c2e8610ea9c93"
+    },
+    {
+      "id": "hand-kalam",
+      "package": "@fontsource/kalam",
+      "weight": 700,
+      "woff2": "fonts/woff2/kalam-devanagari-700-normal.woff2",
+      "ttf": "fonts/ttf/kalam-devanagari-700-normal.ttf",
+      "bytes": 108500,
+      "sha256": "7deb08192e5f12f885cab3826284b68fb44c44447aa7e6dbafa27160fe90aa5c"
+    }
+  ]
+}

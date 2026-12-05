@@ -1,0 +1,15 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.local
+*.local
+.DS_Store
+Thumbs.db
+npm-debug.log*
+!research/out/*.csv
+!research/out/*.svg
+!research/out/*.json
+.venv/
+__pycache__/
+*.pyc
