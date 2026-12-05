@@ -598,7 +598,7 @@ export function WritePage() {
                     <Switch
                       id="write-scanned"
                       label="Scanned lighting"
-                      description="Soft uneven light, paper grain and a vignette."
+                      description="Uneven light, paper grain and a top-to-bottom scan shadow."
                       checked={settings.scanned}
                       onChange={(checked) => update({ scanned: checked })}
                     />

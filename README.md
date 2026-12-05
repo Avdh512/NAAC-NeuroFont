@@ -82,10 +82,10 @@ Paste the answer once, pick a hand, export a PDF. Then make the text easier to r
 
 <div align="center">
 
-<img src="assets/handwriting-sample.jpg" width="470" alt="A real A4 export: deep blue Homemade Apple cursive on grey scanned ruled paper with a pink margin">
+<img src="assets/handwriting-sample.jpg" width="470" alt="A real A4 export: deep blue Homemade Apple cursive on grey scanned ruled paper with a pink margin, top rule and tilted date">
 
 <br>
-<sub>A real export from the studio: 128 words, 18 lines, one A4 page. No screenshots of fake data.</sub>
+<sub>A real export from the studio: 128 words, 19 lines, one A4 page. No screenshots of fake data.</sub>
 
 </div>
 
@@ -140,7 +140,7 @@ The design is intentionally **flat**: no glassmorphism, no blurred cards, no gra
 
 - **Six open hands** — Homemade Apple (Apache-2.0), Caveat, Patrick Hand, Shadows Into Light, Indie Flower, Kalam (Hindi + Latin); the rest SIL OFL 1.1
 - **Upload your own** TTF/OTF/WOFF/WOFF2 (8 MB cap, browser-parsed, session-only, never uploaded)
-- **Paper controls** — ruled lines, red margin, editable date, cream/ivory/white, scanned lighting with deterministic grain and vignette
+- **Paper controls** — ruled lines, red margin, editable date, cream/ivory/white, scanned lighting with deterministic grain and a strong top-to-bottom shadow
 - **Layout controls** — 20–46 px writing, 1.4–2.4 line spacing, 0–60 px top offset, 0–10 px word spacing
 - **A4 or US Letter**, automatic wrapping and pagination
 - **PNG** of the current page, **PDF** of every page, **CSS** export

@@ -1,8 +1,18 @@
-﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="NeuroFont â€” type it, hand it in">
+﻿<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" role="img" aria-label="NeuroFont - type it, hand it in">
   <defs>
     <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
       <path d="M48 0H0V48" fill="none" stroke="#DED3BF" stroke-width="1" opacity="0.65"/>
     </pattern>
+    <linearGradient id="scan" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity="0"/>
+      <stop offset="0.42" stop-color="#000" stop-opacity="0.14"/>
+      <stop offset="0.72" stop-color="#000" stop-opacity="0.34"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.6"/>
+    </linearGradient>
+    <linearGradient id="scan-side" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0.1"/>
+    </linearGradient>
   </defs>
   <rect width="1200" height="320" fill="#FFFBEB"/>
   <rect width="1200" height="320" fill="url(#grid)"/>
@@ -32,18 +42,20 @@
   <g transform="translate(760 46) rotate(-2)">
     <rect x="14" y="14" width="390" height="248" fill="#D97706" opacity="0.9"/>
     <rect x="0" y="0" width="390" height="248" fill="#EDEDED" stroke="#D6D6D0"/>
-    <rect x="0" y="0" width="390" height="30" fill="#EDEDED" stroke="#D6D6D0"/>
-    <text x="16" y="20" font-family="ui-monospace, Consolas, monospace" font-size="9" font-weight="700" letter-spacing="1.5" fill="#57534E">SPECIMEN / 01</text>
-    <path d="M40 30V248" stroke="#FF8C9F" stroke-width="2"/>
-    <g stroke="#999999" stroke-width="1" opacity="0.55">
+    <text x="14" y="36" font-family="Homemade Apple, Caveat, Segoe Script, cursive" font-size="13" fill="#000F55" transform="rotate(-5 14 36)">5/12/2026</text>
+    <path d="M54 0V248" stroke="#FF8C9F" stroke-width="2"/>
+    <path d="M0 52H390" stroke="#FF8C9F" stroke-width="2"/>
+    <g stroke="#8C9298" stroke-width="1" opacity="0.8">
       <path d="M10 62H380"/><path d="M10 92H380"/><path d="M10 122H380"/><path d="M10 152H380"/>
       <path d="M10 182H380"/><path d="M10 212H380"/>
     </g>
-    <text x="54" y="58" font-family="Homemade Apple, Caveat, Segoe Script, cursive" font-size="18" fill="#000F55">Q1. Explain the water cycle.</text>
-    <text x="54" y="88" font-family="Homemade Apple, Caveat, Segoe Script, cursive" font-size="16" fill="#000F55">The sun heats the lakes. Water</text>
-    <text x="54" y="118" font-family="Homemade Apple, Caveat, Segoe Script, cursive" font-size="16" fill="#000F55">rises as vapour, forms clouds,</text>
-    <text x="54" y="148" font-family="Homemade Apple, Caveat, Segoe Script, cursive" font-size="16" fill="#000F55">and returns as rain.</text>
-    <text x="340" y="196" font-family="Homemade Apple, Caveat, Segoe Script, cursive" font-size="17" fill="#000F55">â€” Avdhesh</text>
+    <text x="70" y="80" font-family="Homemade Apple, Caveat, Segoe Script, cursive" font-size="18" fill="#000F55">Q1. Explain the water cycle.</text>
+    <text x="70" y="110" font-family="Homemade Apple, Caveat, Segoe Script, cursive" font-size="16" fill="#000F55">The sun heats the lakes.</text>
+    <text x="70" y="140" font-family="Homemade Apple, Caveat, Segoe Script, cursive" font-size="16" fill="#000F55">Water rises as vapour, forms</text>
+    <text x="70" y="170" font-family="Homemade Apple, Caveat, Segoe Script, cursive" font-size="16" fill="#000F55">clouds, and returns as rain.</text>
+    <text x="340" y="214" font-family="Homemade Apple, Caveat, Segoe Script, cursive" font-size="17" fill="#000F55">&mdash; Avdhesh</text>
+    <rect x="0" y="0" width="390" height="248" fill="url(#scan)"/>
+    <rect x="0" y="0" width="390" height="248" fill="url(#scan-side)"/>
   </g>
 </svg>
 

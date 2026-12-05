@@ -191,7 +191,8 @@ npm run build`}
               </li>
               <li>
                 <strong className="text-ink">Scanned lighting:</strong> deterministic paper grain, a
-                diagonal light gradient and a vignette. It is a toggle, not a forced filter.
+                a strong top-to-bottom scan shadow, a side shade and grain. It is a toggle, not a
+                forced filter.
               </li>
               <li>
                 <strong className="text-ink">Custom fonts:</strong> parsed by the browser’s FontFace

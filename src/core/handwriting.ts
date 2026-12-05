@@ -68,8 +68,8 @@ const HEX_RE = /^#(?:[0-9a-f]{3}|[0-9a-f]{6})$/i;
 
 function today(): string {
   return new Date().toLocaleDateString('en-GB', {
-    day: '2-digit',
-    month: '2-digit',
+    day: 'numeric',
+    month: 'numeric',
     year: 'numeric',
   });
 }
@@ -83,7 +83,7 @@ export const DEFAULT_HANDWRITING_SETTINGS: HandwritingSettings = {
   paperColor: '#EDEDED',
   ruled: true,
   margin: true,
-  showDate: false,
+  showDate: true,
   dateText: today(),
   scanned: true,
   pageSize: 'a4',
@@ -193,9 +193,9 @@ export interface PageGeometry {
 
 export function pageGeometry(settings: HandwritingSettings): PageGeometry {
   const size = PAGE_SIZES[settings.pageSize];
-  const left = settings.margin ? 150 : 100;
+  const left = settings.margin ? 170 : 100;
   const right = 80;
-  const top = 120 + settings.topOffset;
+  const top = 150 + settings.topOffset;
   const bottom = 100;
   const lineHeightPx = Math.max(20, Math.round(settings.fontSizePx * settings.lineHeight));
   const contentWidth = size.width - left - right;
@@ -211,7 +211,7 @@ export function pageGeometry(settings: HandwritingSettings): PageGeometry {
     contentHeight,
     lineHeightPx,
     linesPerPage: Math.max(1, Math.floor(contentHeight / lineHeightPx)),
-    marginLineX: left - 26,
+    marginLineX: left - 10,
   };
 }
 

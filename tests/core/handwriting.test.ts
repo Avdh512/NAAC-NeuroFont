@@ -91,8 +91,8 @@ describe('page geometry', () => {
     const geometry = pageGeometry(DEFAULT_HANDWRITING_SETTINGS);
     expect(geometry.width).toBe(1240);
     expect(geometry.height).toBe(1754);
-    expect(geometry.left).toBe(150);
-    expect(geometry.contentWidth).toBe(1010);
+    expect(geometry.left).toBe(170);
+    expect(geometry.contentWidth).toBe(990);
     expect(geometry.lineHeightPx).toBe(57);
     expect(geometry.linesPerPage).toBe(26);
   });
@@ -100,7 +100,7 @@ describe('page geometry', () => {
   it('trades the margin rule for a wider page', () => {
     const geometry = pageGeometry({ ...DEFAULT_HANDWRITING_SETTINGS, margin: false });
     expect(geometry.left).toBe(100);
-    expect(geometry.marginLineX).toBe(74);
+    expect(geometry.marginLineX).toBe(90);
   });
 
   it('switches to Letter', () => {

@@ -12,7 +12,7 @@ The studio turns typed text into a handwritten page and exports it. This documen
 | Ink                   | 6 presets + custom    | Any `#rgb`/`#rrggbb`                                                                                   |
 | Paper                 | white / cream / ivory | Independent of the site theme                                                                          |
 | Rules · margin · date | toggles               | Drawn into the page canvas                                                                             |
-| Scanned lighting      | toggle                | Deterministic grain, diagonal light, vignette                                                          |
+| Scanned lighting      | toggle                | Deterministic grain, top-to-bottom scan shadow, side shade                                             |
 | Page                  | A4 / US Letter        | 1240×1754 or 1275×1650                                                                                 |
 | Top offset            | 0–60 px               | Vertical alignment without changing the rule pitch                                                     |
 | Word spacing          | 0–10 px               | Canvas2D `wordSpacing` where supported                                                                 |
@@ -28,7 +28,7 @@ pageGeometry(settings)
   → width, height, margins, lineHeightPx, linesPerPage
 ```
 
-With the default A4 geometry: left 150, right 80, top 120, bottom 100, line height 57 → **26 lines per page**. Margin off gives left 100.
+With the default A4 geometry: left 170, right 80, top 150 (including the dated header band), bottom 100, line height 57 → **26 lines per page**. Margin off gives left 100.
 
 The core accepts a `measure` callback. Tests use `text.length * 10`; the browser uses a Canvas context with the loaded webfont. Fonts are awaited with `document.fonts.load` before measuring, and the layout is re-measured once loading completes.
 
@@ -41,7 +41,7 @@ The core accepts a `measure` callback. Tests use `text.length * 10`; the browser
 3. Draw the red margin rule.
 4. Draw the date, rotated −1.5°, at font size × 0.66.
 5. Draw each line at `firstBaseline + index × lineHeight`.
-6. Overlay a diagonal light gradient and radial vignette.
+6. Overlay a top-to-bottom scan shadow, a gentle side shade and grain.
 7. Page number at the bottom when there is more than one page.
 
 The preview and both exports call this function. There is no second rendering path to drift.

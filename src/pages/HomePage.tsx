@@ -21,11 +21,11 @@ import { SAMPLE_TEXTS } from '../core/sample-texts';
 import { ReadingPane } from '../components/ReadingPane';
 import { cn } from '../lib/cn';
 
-const HAND_SAMPLE = `Q1. Explain the water cycle in your own words.
+const HAND_SAMPLE = `Q1. Explain the water cycle.
 
-The sun heats the oceans and lakes. Water rises as vapour, cools into clouds, and returns as rain. Some of it sinks into the ground; the rest flows back to the sea.
-
-The cycle never stops.`;
+The sun heats the oceans and lakes.
+Water rises as vapour, cools into
+clouds, and returns as rain.`;
 
 const HAND_PRESET = { ...DEFAULT_PRESET, measureCh: 58 };
 const DEFAULT_CONTRAST = contrastRatio(DEFAULT_PRESET.inkColor, DEFAULT_PRESET.paperColor).toFixed(
@@ -208,10 +208,24 @@ export function HomePage() {
                     aria-label="Handwriting output specimen on ruled paper"
                   >
                     <div
-                      className="absolute bottom-0 left-11 top-0 w-0.5 bg-[#ff8c9f]"
+                      className="absolute bottom-0 left-[58px] top-0 w-0.5 bg-[#ff8c9f]"
                       aria-hidden="true"
                     />
-                    <div className="p-5 pl-14">
+                    <div
+                      className="absolute left-0 right-0 top-[52px] h-0.5 bg-[#ff8c9f]"
+                      aria-hidden="true"
+                    />
+                    <p
+                      className="absolute left-2 top-4 text-[13px]"
+                      style={{
+                        fontFamily: '"Homemade Apple", cursive',
+                        color: '#000F55',
+                        transform: 'rotate(-5deg)',
+                      }}
+                    >
+                      5/12/2026
+                    </p>
+                    <div className="pb-5 pl-20 pr-5 pt-16">
                       <p
                         className="whitespace-pre-line"
                         style={{
@@ -223,6 +237,14 @@ export function HomePage() {
                         {HAND_SAMPLE}
                       </p>
                     </div>
+                    <div
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-b from-transparent via-black/5 to-black/35"
+                      aria-hidden="true"
+                    />
+                    <div
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent to-black/10"
+                      aria-hidden="true"
+                    />
                   </div>
                 ) : (
                   <ReadingPane
