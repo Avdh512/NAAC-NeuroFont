@@ -60,7 +60,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
               key={toast.id}
               role={toast.tone === 'error' ? 'alert' : 'status'}
               className={cn(
-                'pointer-events-auto flex w-full max-w-md items-start gap-3 rounded-lg border bg-surface px-4 py-3 text-sm text-ink shadow-lift animate-fade-up',
+                'pointer-events-auto flex w-full max-w-md items-start gap-3 rounded-sm border-2 border-l-4 bg-surface px-4 py-3 text-sm text-ink animate-fade-up',
                 TONE_CLASSES[toast.tone],
               )}
             >

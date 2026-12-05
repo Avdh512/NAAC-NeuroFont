@@ -116,254 +116,289 @@ export function AnalyzerPage() {
       }
     >
       <div className="grid items-start gap-6 lg:grid-cols-[1fr,1fr]">
-        <section className="card p-5" aria-labelledby="analyzer-input-heading">
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h2 id="analyzer-input-heading" className="flex items-center gap-2 text-lg">
-              <FileText className="h-5 w-5 text-brand" aria-hidden="true" /> Text to analyze
+        <section className="card" aria-labelledby="analyzer-input-heading">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-5 py-3">
+            <h2 id="analyzer-input-heading" className="flex items-center gap-2 text-base">
+              <FileText className="h-4 w-4 text-brand" aria-hidden="true" /> 01 / Text to analyze
             </h2>
-            <span className="text-xs text-muted">{text.length.toLocaleString()} / 20,000</span>
-          </div>
-          <label htmlFor="analyzer-text" className="hint mt-1 block">
-            English formulas only apply to Latin-script English. Hindi samples are reported as
-            surface stats instead of a misleading score.
-          </label>
-          <textarea
-            id="analyzer-text"
-            value={text}
-            onChange={(event) => updateText(event.target.value)}
-            className="input mt-3 min-h-[16rem] resize-y leading-relaxed"
-            maxLength={20_000}
-            aria-describedby="analyzer-text-hint"
-          />
-          <p id="analyzer-text-hint" className="hint mt-1">
-            {report.stats.words} words · {report.stats.sentences} sentences ·{' '}
-            {report.stats.paragraphs} paragraphs
-          </p>
-
-          <SamplePicker
-            activeId={sampleId}
-            onSelect={(sample) => {
-              updateText(sample.text);
-              setSampleId(sample.id);
-            }}
-            className="mt-3"
-          />
-
-          <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-line pt-4">
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={runViaApi}
-              disabled={api.status === 'loading' || !text.trim()}
-            >
-              {api.status === 'loading' ? (
-                <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-              ) : (
-                <Send className="h-4 w-4" aria-hidden="true" />
-              )}
-              {api.status === 'loading' ? 'Calling API…' : 'Run via API'}
-            </Button>
-            <span className="text-xs text-muted">
-              {API_BASE ? `POST ${API_BASE}/api/analyze` : 'POST /api/analyze (same-origin)'}
+            <span className="font-mono text-[0.6rem] uppercase tracking-[0.1em] text-muted">
+              {text.length.toLocaleString()} / 20,000
             </span>
           </div>
-          <div aria-live="polite" className="mt-2 min-h-[1.25rem] text-xs">
-            {api.status === 'success' ? (
-              <p className="inline-flex items-center gap-1.5 text-success">
-                <Cloud className="h-3.5 w-3.5" aria-hidden="true" /> {api.message}
-              </p>
-            ) : null}
-            {api.status === 'error' ? (
-              <p className="inline-flex items-start gap-1.5 text-danger">
-                <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />{' '}
-                {api.message}
-              </p>
-            ) : null}
+          <div className="p-5">
+            <label htmlFor="analyzer-text" className="hint block">
+              English formulas only apply to Latin-script English. Hindi samples are reported as
+              surface stats instead of a misleading score.
+            </label>
+            <textarea
+              id="analyzer-text"
+              value={text}
+              onChange={(event) => updateText(event.target.value)}
+              className="input mt-2 min-h-[15rem] resize-y bg-canvas leading-relaxed"
+              maxLength={20_000}
+              aria-describedby="analyzer-text-hint"
+            />
+            <p
+              id="analyzer-text-hint"
+              className="hint mt-2 flex flex-wrap items-center justify-between gap-2"
+            >
+              <span>
+                {report.stats.words} words · {report.stats.sentences} sentences ·{' '}
+                {report.stats.paragraphs} paragraphs
+              </span>
+              <span className="font-mono text-[0.58rem] uppercase tracking-[0.1em]">
+                {report.applicable ? 'Latin · scored' : 'Not scored'}
+              </span>
+            </p>
+
+            <SamplePicker
+              activeId={sampleId}
+              onSelect={(sample) => {
+                updateText(sample.text);
+                setSampleId(sample.id);
+              }}
+              className="mt-4"
+            />
+
+            <div className="mt-5 flex flex-wrap items-center gap-2 border-t border-line pt-4">
+              <Button
+                variant="secondary"
+                size="sm"
+                onClick={runViaApi}
+                disabled={api.status === 'loading' || !text.trim()}
+              >
+                {api.status === 'loading' ? (
+                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                ) : (
+                  <Send className="h-4 w-4" aria-hidden="true" />
+                )}
+                {api.status === 'loading' ? 'Calling API…' : 'Run via API'}
+              </Button>
+              <span className="font-mono text-[0.58rem] uppercase tracking-[0.08em] text-muted">
+                {API_BASE ? `POST ${API_BASE}/api/analyze` : 'POST /api/analyze'}
+              </span>
+            </div>
+            <div aria-live="polite" className="mt-2 min-h-[1.25rem] text-xs">
+              {api.status === 'success' ? (
+                <p className="inline-flex items-center gap-1.5 text-success">
+                  <Cloud className="h-3.5 w-3.5" aria-hidden="true" /> {api.message}
+                </p>
+              ) : null}
+              {api.status === 'error' ? (
+                <p className="inline-flex items-start gap-1.5 text-danger">
+                  <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />{' '}
+                  {api.message}
+                </p>
+              ) : null}
+            </div>
           </div>
         </section>
 
         <div className="space-y-6">
-          <section className="card p-5" aria-labelledby="score-heading">
-            <div className="flex items-center justify-between gap-3">
-              <h2 id="score-heading" className="flex items-center gap-2 text-lg">
-                <Gauge className="h-5 w-5 text-brand" aria-hidden="true" /> Reading ease
+          <section className="card" aria-labelledby="score-heading">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-5 py-3">
+              <h2 id="score-heading" className="flex items-center gap-2 text-base">
+                <Gauge className="h-4 w-4 text-brand" aria-hidden="true" /> 02 / Reading ease
               </h2>
               <Badge tone={report.applicable ? 'brand' : 'warning'}>
                 {report.applicable ? report.label.split(' · ')[0] : 'Not scored'}
               </Badge>
             </div>
+            <div className="p-5">
+              {!report.applicable && report.stats.words > 0 ? (
+                <div className="border-l-2 border-warning bg-warning/10 p-4 text-sm text-ink">
+                  <p className="font-semibold">Surface statistics only.</p>
+                  <p className="mt-1 text-muted">
+                    Flesch, Fog and SMOG were validated on English. Scoring this sample would be
+                    invented precision, so the analyzer shows word, sentence and paragraph counts
+                    instead.
+                  </p>
+                </div>
+              ) : (
+                <div>
+                  <ScoreRing
+                    score={score}
+                    band={bandTone(report.band)}
+                    caption="Flesch Reading Ease"
+                  />
+                  <p className="mt-4 text-sm leading-relaxed text-muted">{report.summary}</p>
+                </div>
+              )}
 
-            {!report.applicable && report.stats.words > 0 ? (
-              <div className="mt-4 rounded-lg border border-warning/40 bg-warning/10 p-3 text-sm text-ink">
-                <p className="font-semibold">Surface statistics only.</p>
-                <p className="mt-1 text-muted">
-                  Flesch, Fog and SMOG were validated on English. Scoring this sample would be
-                  invented precision, so the analyzer shows word, sentence and paragraph counts
-                  instead.
-                </p>
-              </div>
-            ) : (
-              <div className="mt-4">
-                <ScoreRing
-                  score={score}
-                  band={bandTone(report.band)}
-                  caption="Flesch Reading Ease"
-                />
-                <p className="mt-3 text-sm leading-relaxed text-muted">{report.summary}</p>
-              </div>
-            )}
-
-            {report.scores ? (
-              <MetricGrid className="mt-4">
-                <Metric
-                  label="FK grade"
-                  value={Math.round(report.scores.fleschKincaidGrade)}
-                  hint="US school grade"
-                />
-                <Metric
-                  label="Gunning Fog"
-                  value={report.scores.gunningFog.toFixed(1)}
-                  hint="Years of schooling"
-                />
-                <Metric label="SMOG" value={report.scores.smog.toFixed(1)} hint="Grade level" />
-                <Metric
-                  label="Coleman–Liau"
-                  value={report.scores.colemanLiau.toFixed(1)}
-                  hint="Grade level"
-                />
-                <Metric
-                  label="ARI"
-                  value={report.scores.automatedReadabilityIndex.toFixed(1)}
-                  hint="Grade level"
-                />
-                <Metric
-                  label="Reading time"
-                  value={formatDuration(report.stats.readingTimeSeconds)}
-                  hint="At 200 wpm"
-                />
-              </MetricGrid>
-            ) : null}
+              {report.scores ? (
+                <MetricGrid className="mt-5">
+                  <Metric
+                    label="FK grade"
+                    value={Math.round(report.scores.fleschKincaidGrade)}
+                    hint="US school grade"
+                  />
+                  <Metric
+                    label="Gunning Fog"
+                    value={report.scores.gunningFog.toFixed(1)}
+                    hint="Years of schooling"
+                  />
+                  <Metric label="SMOG" value={report.scores.smog.toFixed(1)} hint="Grade level" />
+                  <Metric
+                    label="Coleman–Liau"
+                    value={report.scores.colemanLiau.toFixed(1)}
+                    hint="Grade level"
+                  />
+                  <Metric
+                    label="ARI"
+                    value={report.scores.automatedReadabilityIndex.toFixed(1)}
+                    hint="Grade level"
+                  />
+                  <Metric
+                    label="Reading time"
+                    value={formatDuration(report.stats.readingTimeSeconds)}
+                    hint="At 200 wpm"
+                  />
+                </MetricGrid>
+              ) : null}
+            </div>
           </section>
 
-          <section className="card p-5" aria-labelledby="stats-heading">
-            <h2 id="stats-heading" className="text-lg">
-              Surface statistics
-            </h2>
-            <MetricGrid className="mt-3">
-              <Metric label="Words" value={report.stats.words} />
-              <Metric label="Sentences" value={report.stats.sentences} />
-              <Metric label="Words / sentence" value={report.stats.avgWordsPerSentence} />
-              <Metric label="Syllables / word" value={report.stats.avgSyllablesPerWord} />
-              <Metric
-                label="Long words"
-                value={`${Math.round(report.stats.longWordRatio * 100)}%`}
-                hint="7+ letters"
-              />
-              <Metric
-                label="Complex words"
-                value={`${Math.round(report.stats.complexWordRatio * 100)}%`}
-                hint="3+ syllables"
-              />
-            </MetricGrid>
-            <p className="mt-3 text-[0.7rem] leading-relaxed text-muted">
-              {report.note} Sentence splitting handles common abbreviations, decimals and the
-              Devanagari danda.
-            </p>
+          <section className="card" aria-labelledby="stats-heading">
+            <div className="border-b border-line px-5 py-3">
+              <h2 id="stats-heading" className="text-base">
+                03 / Surface statistics
+              </h2>
+            </div>
+            <div className="p-5">
+              <MetricGrid>
+                <Metric label="Words" value={report.stats.words} />
+                <Metric label="Sentences" value={report.stats.sentences} />
+                <Metric label="Words / sentence" value={report.stats.avgWordsPerSentence} />
+                <Metric label="Syllables / word" value={report.stats.avgSyllablesPerWord} />
+                <Metric
+                  label="Long words"
+                  value={`${Math.round(report.stats.longWordRatio * 100)}%`}
+                  hint="7+ letters"
+                />
+                <Metric
+                  label="Complex words"
+                  value={`${Math.round(report.stats.complexWordRatio * 100)}%`}
+                  hint="3+ syllables"
+                />
+              </MetricGrid>
+              <p className="mt-4 border-t border-line pt-3 text-[0.7rem] leading-relaxed text-muted">
+                {report.note} Sentence splitting handles common abbreviations, decimals and the
+                Devanagari danda.
+              </p>
+            </div>
           </section>
         </div>
       </div>
 
       <div className="mt-6 grid items-start gap-6 lg:grid-cols-[1fr,1fr]">
-        <section className="card p-5" aria-labelledby="suggestions-heading">
-          <h2 id="suggestions-heading" className="flex items-center gap-2 text-lg">
-            <ScanText className="h-5 w-5 text-brand" aria-hidden="true" /> Plain-language
-            suggestions
-          </h2>
-          <p className="mt-1 text-sm text-muted">
-            Ordered by impact. Every suggestion names the edit, not just the problem.
-          </p>
-          <div className="mt-4">
-            <SuggestionList suggestions={report.suggestions} />
+        <section className="card" aria-labelledby="suggestions-heading">
+          <div className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line px-5 py-3">
+            <h2 id="suggestions-heading" className="flex items-center gap-2 text-base">
+              <ScanText className="h-4 w-4 text-brand" aria-hidden="true" /> 04 / Plain-language
+              suggestions
+            </h2>
+            <span className="font-mono text-[0.58rem] uppercase tracking-[0.1em] text-muted">
+              {report.suggestions.length} item{report.suggestions.length === 1 ? '' : 's'}
+            </span>
           </div>
+          <div className="p-5">
+            <p className="text-sm text-muted">
+              Ordered by impact. Every suggestion names the edit, not just the problem.
+            </p>
+            <div className="mt-4">
+              <SuggestionList suggestions={report.suggestions} />
+            </div>
 
-          {report.hardestSentences.length > 1 ? (
-            <details className="mt-4 rounded-lg border border-line bg-surface-2/50 p-4">
-              <summary className="cursor-pointer text-sm font-semibold text-ink">
-                Longest sentences ({report.hardestSentences.length})
+            {report.hardestSentences.length > 1 ? (
+              <details className="mt-5 border border-line p-4">
+                <summary className="cursor-pointer font-mono text-[0.6rem] font-bold uppercase tracking-[0.1em] text-ink">
+                  Longest sentences ({report.hardestSentences.length})
+                </summary>
+                <ol className="mt-3 space-y-3">
+                  {report.hardestSentences.map((sentence) => (
+                    <li key={sentence.index} className="text-sm">
+                      <p className="text-ink">{sentence.text}</p>
+                      <p className="mt-1 text-xs text-muted">
+                        {sentence.words} words · {sentence.syllables} syllables ·{' '}
+                        {sentence.complexWords} complex
+                      </p>
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            ) : null}
+
+            <details className="mt-4 border border-line p-4">
+              <summary className="cursor-pointer font-mono text-[0.6rem] font-bold uppercase tracking-[0.1em] text-ink">
+                What do these formulas mean?
               </summary>
-              <ol className="mt-3 space-y-3">
-                {report.hardestSentences.map((sentence) => (
-                  <li key={sentence.index} className="text-sm">
-                    <p className="text-ink">{sentence.text}</p>
-                    <p className="mt-1 text-xs text-muted">
-                      {sentence.words} words · {sentence.syllables} syllables ·{' '}
-                      {sentence.complexWords} complex
-                    </p>
-                  </li>
-                ))}
-              </ol>
+              <dl className="mt-3 space-y-2 text-xs leading-relaxed text-muted">
+                <div>
+                  <dt className="font-semibold text-ink">Flesch Reading Ease</dt>
+                  <dd>
+                    Higher is easier; 60–70 is plain English. Uses average sentence length and
+                    syllables per word.
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-ink">Flesch–Kincaid</dt>
+                  <dd>Maps roughly to a US school grade. It is a proxy, not a placement test.</dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-ink">Gunning Fog</dt>
+                  <dd>
+                    Penalises words with three or more syllables, excluding most proper nouns.
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-ink">SMOG</dt>
+                  <dd>
+                    Based on polysyllable count; best with at least 30 sentences, so treat short
+                    samples as indicative.
+                  </dd>
+                </div>
+                <div>
+                  <dt className="font-semibold text-ink">Coleman–Liau / ARI</dt>
+                  <dd>Character-based formulas, useful when syllable heuristics are shaky.</dd>
+                </div>
+              </dl>
             </details>
-          ) : null}
-
-          <details className="mt-4 rounded-lg border border-line p-4">
-            <summary className="cursor-pointer text-sm font-semibold text-ink">
-              What do these formulas mean?
-            </summary>
-            <dl className="mt-3 space-y-2 text-xs leading-relaxed text-muted">
-              <div>
-                <dt className="font-semibold text-ink">Flesch Reading Ease</dt>
-                <dd>
-                  Higher is easier; 60–70 is plain English. Uses average sentence length and
-                  syllables per word.
-                </dd>
-              </div>
-              <div>
-                <dt className="font-semibold text-ink">Flesch–Kincaid</dt>
-                <dd>Maps roughly to a US school grade. It is a proxy, not a placement test.</dd>
-              </div>
-              <div>
-                <dt className="font-semibold text-ink">Gunning Fog</dt>
-                <dd>Penalises words with three or more syllables, excluding most proper nouns.</dd>
-              </div>
-              <div>
-                <dt className="font-semibold text-ink">SMOG</dt>
-                <dd>
-                  Based on polysyllable count; best with at least 30 sentences, so treat short
-                  samples as indicative.
-                </dd>
-              </div>
-              <div>
-                <dt className="font-semibold text-ink">Coleman–Liau / ARI</dt>
-                <dd>Character-based formulas, useful when syllable heuristics are shaky.</dd>
-              </div>
-            </dl>
-          </details>
+          </div>
         </section>
 
         <div className="space-y-6" id="checks">
-          <section className="card scroll-mt-24 p-5" aria-labelledby="contrast-heading">
-            <h2 id="contrast-heading" className="flex items-center gap-2 text-lg">
-              <Contrast className="h-5 w-5 text-brand" aria-hidden="true" /> Contrast checker
-            </h2>
-            <p className="mt-1 text-sm text-muted">
-              Relative luminance, exactly as WCAG 2.2 defines it. Large text is 24px+, or 18.66px+
-              bold.
-            </p>
-            <div className="mt-4">
-              <ContrastChecker preset={preset} />
+          <section className="card scroll-mt-24" aria-labelledby="contrast-heading">
+            <div className="border-b border-line px-5 py-3">
+              <h2 id="contrast-heading" className="flex items-center gap-2 text-base">
+                <Contrast className="h-4 w-4 text-brand" aria-hidden="true" /> 05 / Contrast checker
+              </h2>
+            </div>
+            <div className="p-5">
+              <p className="text-sm text-muted">
+                Relative luminance, exactly as WCAG 2.2 defines it. Large text is 24px+, or 18.66px+
+                bold.
+              </p>
+              <div className="mt-4">
+                <ContrastChecker preset={preset} />
+              </div>
             </div>
           </section>
 
-          <section className="card scroll-mt-24 p-5" aria-labelledby="audit-heading">
-            <h2 id="audit-heading" className="flex items-center gap-2 text-lg">
-              <ShieldCheck className="h-5 w-5 text-brand" aria-hidden="true" /> Reading-setup audit
-            </h2>
-            <p className="mt-1 text-sm text-muted">
-              Ten checks against the current preset. Fixes are specific and include the WCAG
-              criterion.
-            </p>
-            <div className="mt-4">
-              <AuditPanel result={audit} />
+          <section className="card scroll-mt-24" aria-labelledby="audit-heading">
+            <div className="border-b border-line px-5 py-3">
+              <h2 id="audit-heading" className="flex items-center gap-2 text-base">
+                <ShieldCheck className="h-4 w-4 text-brand" aria-hidden="true" /> 06 / Reading-setup
+                audit
+              </h2>
+            </div>
+            <div className="p-5">
+              <p className="text-sm text-muted">
+                Ten checks against the current preset. Fixes are specific and include the WCAG
+                criterion.
+              </p>
+              <div className="mt-4">
+                <AuditPanel result={audit} />
+              </div>
             </div>
           </section>
         </div>

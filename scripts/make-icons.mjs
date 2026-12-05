@@ -11,8 +11,9 @@ const root = dirname(dirname(fileURLToPath(import.meta.url)));
 const outDir = join(root, 'extension', 'icons');
 mkdirSync(outDir, { recursive: true });
 
-const BRAND = [13, 110, 92];
-const INK = [255, 255, 255];
+const BRAND = [146, 64, 14];
+const INK = [255, 251, 235];
+const ACCENT = [246, 193, 119];
 
 const CRC_TABLE = (() => {
   const table = new Int32Array(256);
@@ -82,7 +83,7 @@ function sample(x, y) {
     distanceToSegment(x, y, 0.32, 0.27, 0.68, 0.73) < stroke;
   if (onN) return [...INK, 255];
 
-  if (Math.hypot(x - 0.79, y - 0.21) < 0.052) return [...INK, 190];
+  if (Math.hypot(x - 0.79, y - 0.21) < 0.052) return [...ACCENT, 255];
   return [...BRAND, 255];
 }
 

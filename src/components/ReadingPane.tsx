@@ -32,7 +32,7 @@ export function ReadingPane({
   return (
     <section
       aria-label={label}
-      className={cn('overflow-hidden rounded-lg border border-line', className)}
+      className={cn('overflow-hidden rounded-sm border border-line', className)}
       style={{ ...presetToStyle(preset), backgroundColor: 'var(--nf-paper)' }}
     >
       <div className="nf-tint">
@@ -41,13 +41,16 @@ export function ReadingPane({
           style={{ borderColor: 'color-mix(in srgb, var(--nf-ink) 18%, transparent)' }}
         >
           <Heading
-            className="text-xs font-bold uppercase tracking-[0.14em]"
-            style={{ color: 'var(--nf-ink)', opacity: 0.75 }}
+            className="font-mono text-[0.62rem] font-bold uppercase tracking-[0.16em]"
+            style={{ color: 'var(--nf-ink)', opacity: 0.78 }}
           >
             {label}
           </Heading>
           {sublabel ? (
-            <p className="text-[0.7rem]" style={{ color: 'var(--nf-ink)', opacity: 0.7 }}>
+            <p
+              className="font-mono text-[0.62rem]"
+              style={{ color: 'var(--nf-ink)', opacity: 0.68 }}
+            >
               {sublabel}
             </p>
           ) : null}

@@ -53,9 +53,13 @@ function DocSection({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} className="card scroll-mt-24 p-5 sm:p-6" aria-labelledby={`${id}-title`}>
+    <section
+      id={id}
+      className="scroll-mt-24 border-t border-ink/25 pt-6"
+      aria-labelledby={`${id}-title`}
+    >
       <p className="eyebrow">{eyebrow}</p>
-      <h2 id={`${id}-title`} className="mt-1 text-xl sm:text-2xl">
+      <h2 id={`${id}-title`} className="mt-2 text-2xl sm:text-3xl">
         {title}
       </h2>
       <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted">{children}</div>
@@ -104,11 +108,11 @@ export function DocsPage() {
     >
       <div className="grid gap-8 lg:grid-cols-[13rem,minmax(0,1fr)]">
         <nav aria-label="Documentation sections" className="self-start lg:sticky lg:top-24">
-          <p className="mb-2 text-xs font-bold uppercase tracking-[0.16em] text-muted">
-            On this page
+          <p className="mb-3 border-b border-line pb-2 font-mono text-[0.6rem] font-bold uppercase tracking-[0.16em] text-muted">
+            Index
           </p>
-          <ul className="flex flex-wrap gap-1 lg:flex-col">
-            {SECTIONS.map((section) => (
+          <ul className="flex flex-wrap gap-x-4 gap-y-1 lg:flex-col lg:gap-0">
+            {SECTIONS.map((section, index) => (
               <li key={section.id}>
                 <button
                   type="button"
@@ -117,12 +121,15 @@ export function DocsPage() {
                     setActive(section.id);
                   }}
                   aria-current={active === section.id ? 'location' : undefined}
-                  className={`rounded-md px-3 py-2 text-left text-sm font-semibold transition-colors ${
+                  className={`flex w-full items-baseline gap-2 border-l-2 px-3 py-2 text-left font-heading text-sm transition-colors ${
                     active === section.id
-                      ? 'bg-brand/10 text-brand'
-                      : 'text-muted hover:bg-surface-2 hover:text-ink'
+                      ? 'border-accent font-semibold text-ink'
+                      : 'border-transparent text-muted hover:text-ink'
                   }`}
                 >
+                  <span className="font-mono text-[0.55rem] opacity-60">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
                   {section.label}
                 </button>
               </li>
@@ -130,7 +137,7 @@ export function DocsPage() {
           </ul>
         </nav>
 
-        <div className="min-w-0 space-y-5">
+        <div className="min-w-0 space-y-8">
           <DocSection id="quickstart" eyebrow="Start here" title="Quick start">
             <p>
               Node 20.19+ is required for the Vite 8 toolchain. Nothing needs a database, an account
@@ -218,25 +225,25 @@ npm run build`}
             eyebrow="Under the hood"
             title="One TypeScript core, three consumers"
           >
-            <div className="grid gap-3 sm:grid-cols-3">
-              <div className="rounded-lg border border-brand/40 bg-brand/10 p-4">
-                <p className="flex items-center gap-2 font-display text-sm font-semibold text-ink">
+            <div className="grid gap-px border border-line bg-line sm:grid-cols-3">
+              <div className="bg-brand/10 p-4">
+                <p className="flex items-center gap-2 font-mono text-[0.62rem] font-bold uppercase tracking-[0.1em] text-ink">
                   <Boxes className="h-4 w-4" aria-hidden="true" /> src/core
                 </p>
                 <p className="mt-2 text-xs">
                   Readability, contrast, presets, profiles, audits, samples. Pure functions, no DOM.
                 </p>
               </div>
-              <div className="rounded-lg border border-line bg-surface-2 p-4">
-                <p className="flex items-center gap-2 font-display text-sm font-semibold text-ink">
+              <div className="bg-surface p-4">
+                <p className="flex items-center gap-2 font-mono text-[0.62rem] font-bold uppercase tracking-[0.1em] text-ink">
                   <Code2 className="h-4 w-4" aria-hidden="true" /> src/pages
                 </p>
                 <p className="mt-2 text-xs">
                   React 19 + Vite. Uses the core directly; scores never wait for a network call.
                 </p>
               </div>
-              <div className="rounded-lg border border-line bg-surface-2 p-4">
-                <p className="flex items-center gap-2 font-display text-sm font-semibold text-ink">
+              <div className="bg-surface p-4">
+                <p className="flex items-center gap-2 font-mono text-[0.62rem] font-bold uppercase tracking-[0.1em] text-ink">
                   <Command className="h-4 w-4" aria-hidden="true" /> api + extension
                 </p>
                 <p className="mt-2 text-xs">

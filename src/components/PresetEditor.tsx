@@ -157,12 +157,14 @@ export function PresetEditor() {
                     tintColor: scheme.tintColor,
                   })
                 }
-                className={`rounded-md border p-2 text-left text-xs font-semibold transition-colors ${
-                  active ? 'border-brand ring-1 ring-brand' : 'border-line hover:bg-surface-2'
+                className={`border p-2 text-left font-mono text-[0.6rem] font-bold uppercase tracking-[0.06em] transition-colors ${
+                  active
+                    ? 'border-ink bg-surface-2 text-ink'
+                    : 'border-line text-muted hover:border-ink'
                 }`}
               >
                 <span
-                  className="mb-1.5 flex h-6 items-center justify-center rounded border border-line font-display text-sm"
+                  className="mb-1.5 flex h-7 items-center justify-center border border-line font-display text-base"
                   style={{ backgroundColor: scheme.paperColor, color: scheme.inkColor }}
                   aria-hidden="true"
                 >
@@ -173,8 +175,8 @@ export function PresetEditor() {
             );
           })}
         </div>
-        <details className="mt-3 rounded-md border border-line bg-surface-2/50 p-3">
-          <summary className="cursor-pointer text-sm font-semibold text-ink">
+        <details className="mt-3 border border-line p-3">
+          <summary className="cursor-pointer font-mono text-[0.6rem] font-bold uppercase tracking-[0.1em] text-ink">
             Custom colours
           </summary>
           <div className="mt-3 grid grid-cols-2 gap-3">
@@ -188,7 +190,9 @@ export function PresetEditor() {
                 value={preset.inkColor}
                 onChange={(event) => updatePreset({ inkColor: event.target.value })}
               />
-              <code className="mt-1 block text-xs text-muted">{preset.inkColor}</code>
+              <code className="mt-1 block font-mono text-[0.62rem] text-muted">
+                {preset.inkColor}
+              </code>
             </div>
             <div>
               <label htmlFor={ids.paper} className="label text-xs">
@@ -200,14 +204,18 @@ export function PresetEditor() {
                 value={preset.paperColor}
                 onChange={(event) => updatePreset({ paperColor: event.target.value })}
               />
-              <code className="mt-1 block text-xs text-muted">{preset.paperColor}</code>
+              <code className="mt-1 block font-mono text-[0.62rem] text-muted">
+                {preset.paperColor}
+              </code>
             </div>
           </div>
         </details>
       </div>
 
       <div className="flex items-center justify-between gap-3 border-t border-line pt-4">
-        <p className="text-xs text-muted">Saved automatically in this browser.</p>
+        <p className="font-mono text-[0.56rem] uppercase tracking-[0.1em] text-muted">
+          Saved in this browser
+        </p>
         <Button variant="secondary" size="sm" onClick={resetPreset}>
           <RotateCcw className="h-4 w-4" aria-hidden="true" /> Reset
         </Button>

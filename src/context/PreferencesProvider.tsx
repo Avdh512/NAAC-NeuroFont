@@ -42,7 +42,7 @@ export function PreferencesProvider({ children }: { children: ReactNode }) {
     if (meta)
       meta.setAttribute(
         'content',
-        preferences.highContrast ? '#000000' : resolvedTheme === 'dark' ? '#0B101A' : '#FAF8F3',
+        preferences.highContrast ? '#000000' : resolvedTheme === 'dark' ? '#181513' : '#FFFBEB',
       );
     savePreferences(storage, preferences);
   }, [preferences, resolvedTheme]);

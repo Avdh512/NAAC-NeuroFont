@@ -41,12 +41,12 @@ export function Switch({
         <span
           aria-hidden="true"
           className={cn(
-            'h-6 w-11 rounded-full border border-line bg-surface-2 transition-colors peer-checked:border-brand peer-checked:bg-brand peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus',
+            'h-6 w-11 rounded-sm border border-ink/40 bg-surface-2 transition-colors peer-checked:border-ink peer-checked:bg-accent peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus',
           )}
         >
           <span
             className={cn(
-              'block h-4 w-4 translate-x-1 rounded-full bg-muted transition-transform peer-checked:translate-x-6 peer-checked:bg-brand-ink',
+              'block h-4 w-4 translate-x-1 rounded-[1px] bg-ink/60 transition-transform peer-checked:translate-x-6 peer-checked:bg-accent-ink',
             )}
           />
         </span>

@@ -53,16 +53,16 @@ function ProfileRow({
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="font-display text-sm font-semibold text-ink">{profile.name}</p>
+            <p className="font-display text-xl font-semibold text-ink">{profile.name}</p>
             {active ? (
               <Badge tone="success">
                 <Check className="h-3 w-3" aria-hidden="true" /> Active
               </Badge>
             ) : null}
           </div>
-          <p className="mt-1 text-xs text-muted">
+          <p className="mt-1 font-mono text-[0.58rem] uppercase tracking-[0.08em] text-muted">
             {getFont(profile.preset.fontId).name} · {profile.preset.sizePx}px ·{' '}
-            {profile.preset.lineHeight} line height · {profile.preset.measureCh}ch
+            {profile.preset.lineHeight} lh · {profile.preset.measureCh}ch
           </p>
         </div>
         <div className="flex flex-wrap gap-1.5">
@@ -122,7 +122,7 @@ function ProfileRow({
 
       {confirming ? (
         <div
-          className="mt-3 flex flex-wrap items-center gap-2 rounded-md border border-danger/40 bg-danger/5 p-3"
+          className="mt-3 flex flex-wrap items-center gap-2 border-l-2 border-danger bg-danger/5 p-3"
           role="group"
           aria-label={`Confirm deleting ${profile.name}`}
         >
@@ -204,212 +204,226 @@ export function SettingsPage() {
     >
       <div className="grid items-start gap-6 lg:grid-cols-[1.15fr,0.85fr]">
         <div className="space-y-6">
-          <section className="card p-5" aria-labelledby="profiles-heading">
-            <div className="flex flex-wrap items-center justify-between gap-2">
-              <h2 id="profiles-heading" className="flex items-center gap-2 text-lg">
-                <UserRound className="h-5 w-5 text-brand" aria-hidden="true" /> Saved profiles
+          <section className="card" aria-labelledby="profiles-heading">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-line px-5 py-3">
+              <h2 id="profiles-heading" className="flex items-center gap-2 text-base">
+                <UserRound className="h-4 w-4 text-brand" aria-hidden="true" /> 01 / Saved profiles
               </h2>
-              <span className="text-xs text-muted">Max 50 · stored locally</span>
+              <span className="font-mono text-[0.58rem] uppercase tracking-[0.1em] text-muted">
+                Max 50 · local
+              </span>
             </div>
-
-            {profiles.length === 0 ? (
-              <EmptyState
-                className="mt-4"
-                title="No profiles yet"
-                description="Build a setup in the playground and save it with a name. Empty states are a feature, not a failure."
-                icon={<UserRound className="h-8 w-8" aria-hidden="true" />}
-                action={
-                  <LinkButton to="/playground" size="sm">
-                    Create the first profile
-                  </LinkButton>
-                }
-              />
-            ) : (
-              <ul className="mt-2 divide-y divide-line">
-                {profiles.map((profile) => (
-                  <ProfileRow
-                    key={profile.id}
-                    profile={profile}
-                    active={profile.id === activeProfileId}
-                    onApply={() => {
-                      applyProfile(profile.id);
-                      notify(`Applied “${profile.name}”.`, 'success');
-                    }}
-                    onRename={(name) => {
-                      renameProfile(profile.id, name);
-                      notify('Profile renamed.', 'success');
-                    }}
-                    onDelete={() => {
-                      removeProfile(profile.id);
-                      notify(`Deleted “${profile.name}”.`, 'info');
-                    }}
-                  />
-                ))}
-              </ul>
-            )}
-
-            <form
-              className="mt-5 flex flex-col gap-2 border-t border-line pt-4 sm:flex-row"
-              onSubmit={(event) => {
-                event.preventDefault();
-                if (!newName.trim()) return;
-                try {
-                  saveAsProfile(newName);
-                  notify(`Saved “${newName.trim()}”.`, 'success');
-                  setNewName('');
-                } catch (error) {
-                  notify(
-                    error instanceof Error ? error.message : 'Could not save that profile.',
-                    'error',
-                  );
-                }
-              }}
-            >
-              <div className="flex-1">
-                <label htmlFor="new-profile-name" className="sr-only">
-                  Name for the current preset
-                </label>
-                <Input
-                  id="new-profile-name"
-                  placeholder="Name the current preset"
-                  value={newName}
-                  maxLength={60}
-                  onChange={(event) => setNewName(event.target.value)}
+            <div className="p-5">
+              {profiles.length === 0 ? (
+                <EmptyState
+                  className="mt-4"
+                  title="No profiles yet"
+                  description="Build a setup in the playground and save it with a name. Empty states are a feature, not a failure."
+                  icon={<UserRound className="h-8 w-8" aria-hidden="true" />}
+                  action={
+                    <LinkButton to="/playground" size="sm">
+                      Create the first profile
+                    </LinkButton>
+                  }
                 />
-              </div>
-              <Button type="submit" disabled={!newName.trim()}>
-                <Save className="h-4 w-4" aria-hidden="true" /> Save current preset
-              </Button>
-            </form>
+              ) : (
+                <ul className="mt-2 divide-y divide-line">
+                  {profiles.map((profile) => (
+                    <ProfileRow
+                      key={profile.id}
+                      profile={profile}
+                      active={profile.id === activeProfileId}
+                      onApply={() => {
+                        applyProfile(profile.id);
+                        notify(`Applied “${profile.name}”.`, 'success');
+                      }}
+                      onRename={(name) => {
+                        renameProfile(profile.id, name);
+                        notify('Profile renamed.', 'success');
+                      }}
+                      onDelete={() => {
+                        removeProfile(profile.id);
+                        notify(`Deleted “${profile.name}”.`, 'info');
+                      }}
+                    />
+                  ))}
+                </ul>
+              )}
+
+              <form
+                className="mt-5 flex flex-col gap-2 border-t border-line pt-4 sm:flex-row"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  if (!newName.trim()) return;
+                  try {
+                    saveAsProfile(newName);
+                    notify(`Saved “${newName.trim()}”.`, 'success');
+                    setNewName('');
+                  } catch (error) {
+                    notify(
+                      error instanceof Error ? error.message : 'Could not save that profile.',
+                      'error',
+                    );
+                  }
+                }}
+              >
+                <div className="flex-1">
+                  <label htmlFor="new-profile-name" className="sr-only">
+                    Name for the current preset
+                  </label>
+                  <Input
+                    id="new-profile-name"
+                    placeholder="Name the current preset"
+                    value={newName}
+                    maxLength={60}
+                    onChange={(event) => setNewName(event.target.value)}
+                  />
+                </div>
+                <Button type="submit" disabled={!newName.trim()}>
+                  <Save className="h-4 w-4" aria-hidden="true" /> Save current preset
+                </Button>
+              </form>
+            </div>
           </section>
 
-          <section className="card p-5" aria-labelledby="transfer-heading">
-            <h2 id="transfer-heading" className="flex items-center gap-2 text-lg">
-              <FileJson className="h-5 w-5 text-brand" aria-hidden="true" /> Import &amp; export
-            </h2>
-            <p className="mt-1 text-sm text-muted">
-              The export is a versioned JSON envelope. Import merges by id, so re-importing your own
-              file does not duplicate profiles.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <Button
-                variant="secondary"
-                size="sm"
-                onClick={() => {
-                  if (profiles.length === 0) {
-                    notify('There are no profiles to export yet.', 'info');
-                    return;
-                  }
-                  downloadText('neurofont-profiles.json', exportProfiles(), 'application/json');
-                  notify('Profiles exported as neurofont-profiles.json.', 'success');
-                }}
-              >
-                <Download className="h-4 w-4" aria-hidden="true" /> Export all
-              </Button>
-              <input
-                ref={fileRef}
-                id="import-file"
-                type="file"
-                accept="application/json,.json"
-                className="peer sr-only"
-                onChange={async (event) => {
-                  const file = event.target.files?.[0];
-                  if (!file) return;
-                  handleImport(await file.text());
-                  event.target.value = '';
-                }}
-              />
-              <label
-                htmlFor="import-file"
-                className="btn btn-secondary btn-sm cursor-pointer peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus"
-              >
-                <Upload className="h-4 w-4" aria-hidden="true" /> Import file
-              </label>
-              <Button
-                variant="ghost"
-                size="sm"
-                onClick={() => {
-                  downloadText('neurofont-preset.css', presetToCss(preset), 'text/css');
-                  notify('Current preset exported as CSS.', 'success');
-                }}
-              >
-                <FileJson className="h-4 w-4" aria-hidden="true" /> Export CSS
-              </Button>
+          <section className="card" aria-labelledby="transfer-heading">
+            <div className="border-b border-line px-5 py-3">
+              <h2 id="transfer-heading" className="flex items-center gap-2 text-base">
+                <FileJson className="h-4 w-4 text-brand" aria-hidden="true" /> 02 / Import &amp;
+                export
+              </h2>
             </div>
-
-            <details className="mt-4 rounded-md border border-line bg-surface-2/50 p-3">
-              <summary className="cursor-pointer text-sm font-semibold text-ink">
-                Paste JSON instead
-              </summary>
-              <label htmlFor="paste-profiles" className="hint mt-2 block">
-                Profile export JSON
-              </label>
-              <textarea
-                id="paste-profiles"
-                value={pasteJson}
-                onChange={(event) => setPasteJson(event.target.value)}
-                className="input mt-1 min-h-[6rem] font-mono text-xs"
-                placeholder='{"schemaVersion":1,"profiles":[…]}'
-                aria-describedby={importError ? 'paste-profiles-error' : undefined}
-                aria-invalid={importError ? true : undefined}
-              />
-              {importError ? (
-                <p
-                  id="paste-profiles-error"
-                  className="mt-1 text-xs font-semibold text-danger"
-                  role="alert"
+            <div className="p-5">
+              <p className="text-sm text-muted">
+                The export is a versioned JSON envelope. Import merges by id, so re-importing your
+                own file does not duplicate profiles.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Button
+                  variant="secondary"
+                  size="sm"
+                  onClick={() => {
+                    if (profiles.length === 0) {
+                      notify('There are no profiles to export yet.', 'info');
+                      return;
+                    }
+                    downloadText('neurofont-profiles.json', exportProfiles(), 'application/json');
+                    notify('Profiles exported as neurofont-profiles.json.', 'success');
+                  }}
                 >
-                  {importError}
-                </p>
-              ) : null}
-              <Button
-                size="sm"
-                className="mt-2"
-                onClick={() => handleImport(pasteJson)}
-                disabled={!pasteJson.trim()}
-              >
-                <Upload className="h-4 w-4" aria-hidden="true" /> Import pasted JSON
-              </Button>
-            </details>
+                  <Download className="h-4 w-4" aria-hidden="true" /> Export all
+                </Button>
+                <input
+                  ref={fileRef}
+                  id="import-file"
+                  type="file"
+                  accept="application/json,.json"
+                  className="peer sr-only"
+                  onChange={async (event) => {
+                    const file = event.target.files?.[0];
+                    if (!file) return;
+                    handleImport(await file.text());
+                    event.target.value = '';
+                  }}
+                />
+                <label
+                  htmlFor="import-file"
+                  className="btn btn-secondary btn-sm cursor-pointer peer-focus-visible:outline peer-focus-visible:outline-3 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-focus"
+                >
+                  <Upload className="h-4 w-4" aria-hidden="true" /> Import file
+                </label>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  onClick={() => {
+                    downloadText('neurofont-preset.css', presetToCss(preset), 'text/css');
+                    notify('Current preset exported as CSS.', 'success');
+                  }}
+                >
+                  <FileJson className="h-4 w-4" aria-hidden="true" /> Export CSS
+                </Button>
+              </div>
+
+              <details className="mt-4 border border-line p-3">
+                <summary className="cursor-pointer font-mono text-[0.6rem] font-bold uppercase tracking-[0.1em] text-ink">
+                  Paste JSON instead
+                </summary>
+                <label htmlFor="paste-profiles" className="hint mt-2 block">
+                  Profile export JSON
+                </label>
+                <textarea
+                  id="paste-profiles"
+                  value={pasteJson}
+                  onChange={(event) => setPasteJson(event.target.value)}
+                  className="input mt-1 min-h-[6rem] font-mono text-xs"
+                  placeholder='{"schemaVersion":1,"profiles":[…]}'
+                  aria-describedby={importError ? 'paste-profiles-error' : undefined}
+                  aria-invalid={importError ? true : undefined}
+                />
+                {importError ? (
+                  <p
+                    id="paste-profiles-error"
+                    className="mt-1 text-xs font-semibold text-danger"
+                    role="alert"
+                  >
+                    {importError}
+                  </p>
+                ) : null}
+                <Button
+                  size="sm"
+                  className="mt-2"
+                  onClick={() => handleImport(pasteJson)}
+                  disabled={!pasteJson.trim()}
+                >
+                  <Upload className="h-4 w-4" aria-hidden="true" /> Import pasted JSON
+                </Button>
+              </details>
+            </div>
           </section>
         </div>
 
         <div className="space-y-6">
-          <section className="card p-5" aria-labelledby="current-preset-heading">
-            <h2 id="current-preset-heading" className="text-lg">
-              Current preset
-            </h2>
-            <dl className="mt-3 space-y-2 text-sm">
-              {[
-                ['Typeface', getFont(preset.fontId).name],
-                ['Size', `${preset.sizePx}px`],
-                ['Line height', preset.lineHeight.toFixed(2)],
-                ['Letter spacing', `${preset.letterSpacingEm.toFixed(3)}em`],
-                ['Measure', `${preset.measureCh}ch`],
-                ['Contrast', `${ratio.toFixed(2)}:1`],
-                ['Setup grade', audit.grade],
-              ].map(([label, value]) => (
-                <div key={label} className="flex items-baseline justify-between gap-3">
-                  <dt className="text-muted">{label}</dt>
-                  <dd className="font-mono text-xs font-semibold text-ink">{value}</dd>
-                </div>
-              ))}
-            </dl>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <LinkButton to="/playground" size="sm" variant="secondary">
-                Edit in playground
-              </LinkButton>
-              <LinkButton to="/analyzer#checks" size="sm" variant="ghost">
-                See the checks
-              </LinkButton>
+          <section className="card" aria-labelledby="current-preset-heading">
+            <div className="border-b border-line px-5 py-3">
+              <h2 id="current-preset-heading" className="text-base">
+                03 / Current preset
+              </h2>
+            </div>
+            <div className="p-5">
+              <dl className="divide-y divide-line border-y border-line text-sm">
+                {[
+                  ['Typeface', getFont(preset.fontId).name],
+                  ['Size', `${preset.sizePx}px`],
+                  ['Line height', preset.lineHeight.toFixed(2)],
+                  ['Letter spacing', `${preset.letterSpacingEm.toFixed(3)}em`],
+                  ['Measure', `${preset.measureCh}ch`],
+                  ['Contrast', `${ratio.toFixed(2)}:1`],
+                  ['Setup grade', audit.grade],
+                ].map(([label, value]) => (
+                  <div key={label} className="flex items-baseline justify-between gap-3 py-2.5">
+                    <dt className="text-muted">{label}</dt>
+                    <dd className="font-mono text-[0.68rem] font-semibold text-ink">{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <LinkButton to="/playground" size="sm" variant="secondary">
+                  Edit in playground
+                </LinkButton>
+                <LinkButton to="/analyzer#checks" size="sm" variant="ghost">
+                  See the checks
+                </LinkButton>
+              </div>
             </div>
           </section>
 
-          <section className="card p-5" aria-labelledby="appearance-heading">
-            <h2 id="appearance-heading" className="text-lg">
-              Interface preferences
-            </h2>
-            <div className="mt-4 space-y-5">
+          <section className="card" aria-labelledby="appearance-heading">
+            <div className="border-b border-line px-5 py-3">
+              <h2 id="appearance-heading" className="text-base">
+                04 / Interface preferences
+              </h2>
+            </div>
+            <div className="space-y-5 p-5">
               <Segmented<ThemeMode>
                 label="Theme"
                 value={preferences.theme}
@@ -457,49 +471,53 @@ export function SettingsPage() {
             </div>
           </section>
 
-          <section className="card p-5" aria-labelledby="privacy-heading">
-            <h2 id="privacy-heading" className="flex items-center gap-2 text-lg">
-              <ShieldCheck className="h-5 w-5 text-brand" aria-hidden="true" /> Local data
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-muted">
-              Profiles, preferences and the editor draft live in localStorage. There is no account,
-              analytics or sync. Clearing this browser’s storage removes everything.
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              <Button variant="danger" size="sm" onClick={() => setConfirmClear(true)}>
-                <Trash2 className="h-4 w-4" aria-hidden="true" /> Clear local data
-              </Button>
+          <section className="card" aria-labelledby="privacy-heading">
+            <div className="border-b border-line px-5 py-3">
+              <h2 id="privacy-heading" className="flex items-center gap-2 text-base">
+                <ShieldCheck className="h-4 w-4 text-brand" aria-hidden="true" /> 05 / Local data
+              </h2>
             </div>
-            {confirmClear ? (
-              <div
-                className="mt-3 rounded-md border border-danger/40 bg-danger/5 p-3"
-                role="group"
-                aria-label="Confirm clearing local data"
-              >
-                <p className="text-xs text-ink">
-                  Remove all profiles, preferences and the draft, then reload? This cannot be
-                  undone.
-                </p>
-                <div className="mt-2 flex gap-2">
-                  <Button size="sm" variant="danger" onClick={clearAll}>
-                    Yes, clear everything
-                  </Button>
-                  <Button size="sm" variant="ghost" onClick={() => setConfirmClear(false)}>
-                    Cancel
-                  </Button>
-                </div>
+            <div className="p-5">
+              <p className="text-sm leading-relaxed text-muted">
+                Profiles, preferences and the editor draft live in localStorage. There is no
+                account, analytics or sync. Clearing this browser’s storage removes everything.
+              </p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                <Button variant="danger" size="sm" onClick={() => setConfirmClear(true)}>
+                  <Trash2 className="h-4 w-4" aria-hidden="true" /> Clear local data
+                </Button>
               </div>
-            ) : null}
-            <p className="mt-3 text-xs text-muted">
-              The analyzer can send text to the local API only when you press “Run via API”. See{' '}
-              <Link
-                className="font-semibold text-brand underline underline-offset-2"
-                to="/docs#accessibility"
-              >
-                the accessibility &amp; privacy notes
-              </Link>
-              .
-            </p>
+              {confirmClear ? (
+                <div
+                  className="mt-4 border-l-2 border-danger bg-danger/5 p-3"
+                  role="group"
+                  aria-label="Confirm clearing local data"
+                >
+                  <p className="text-xs text-ink">
+                    Remove all profiles, preferences and the draft, then reload? This cannot be
+                    undone.
+                  </p>
+                  <div className="mt-2 flex gap-2">
+                    <Button size="sm" variant="danger" onClick={clearAll}>
+                      Yes, clear everything
+                    </Button>
+                    <Button size="sm" variant="ghost" onClick={() => setConfirmClear(false)}>
+                      Cancel
+                    </Button>
+                  </div>
+                </div>
+              ) : null}
+              <p className="mt-3 text-xs text-muted">
+                The analyzer can send text to the local API only when you press “Run via API”. See{' '}
+                <Link
+                  className="font-semibold text-brand underline underline-offset-2"
+                  to="/docs#accessibility"
+                >
+                  the accessibility &amp; privacy notes
+                </Link>
+                .
+              </p>
+            </div>
           </section>
         </div>
       </div>

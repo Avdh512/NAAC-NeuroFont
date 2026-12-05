@@ -23,7 +23,7 @@ export function A11yPanel({ open, onClose }: { open: boolean; onClose: () => voi
       aria-labelledby="a11y-panel-title"
       onClose={onClose}
       onCancel={onClose}
-      className="rounded-xl border border-line bg-surface text-ink shadow-lift"
+      className="rounded-sm border border-ink bg-surface text-ink"
     >
       <div className="max-h-[85vh] overflow-y-auto p-5 sm:p-6">
         <div className="flex items-start justify-between gap-4">
@@ -32,7 +32,7 @@ export function A11yPanel({ open, onClose }: { open: boolean; onClose: () => voi
               <Accessibility className="h-4 w-4" aria-hidden="true" />
               Reading comfort
             </p>
-            <h2 id="a11y-panel-title" className="mt-1 text-xl">
+            <h2 id="a11y-panel-title" className="mt-2 text-3xl">
               Make the interface yours
             </h2>
             <p className="mt-1 text-sm text-muted">

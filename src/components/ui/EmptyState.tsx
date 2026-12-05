@@ -17,12 +17,12 @@ export function EmptyState({
   return (
     <div
       className={cn(
-        'flex flex-col items-center justify-center rounded-lg border border-dashed border-line bg-surface-2/60 px-6 py-10 text-center',
+        'flex flex-col items-center justify-center border border-dashed border-line bg-surface px-6 py-10 text-center',
         className,
       )}
     >
       {icon ? <div className="mb-3 text-muted">{icon}</div> : null}
-      <p className="font-display text-base font-semibold text-ink">{title}</p>
+      <p className="font-display text-2xl font-semibold text-ink">{title}</p>
       <p className="mt-1 max-w-sm text-sm text-muted">{description}</p>
       {action ? <div className="mt-4">{action}</div> : null}
     </div>

@@ -31,7 +31,7 @@ export function AboutPage() {
     >
       <div className="grid gap-6 lg:grid-cols-[1.15fr,0.85fr]">
         <div className="space-y-6">
-          <section className="card p-6" aria-labelledby="story-heading">
+          <section className="border-t border-ink/25 pt-6" aria-labelledby="story-heading">
             <h2 id="story-heading" className="text-xl">
               The story, without the marketing
             </h2>
@@ -61,7 +61,7 @@ export function AboutPage() {
             </div>
           </section>
 
-          <section className="card p-6" aria-labelledby="principles-heading">
+          <section className="border-t border-ink/25 pt-6" aria-labelledby="principles-heading">
             <h2 id="principles-heading" className="text-xl">
               Principles
             </h2>
@@ -99,7 +99,7 @@ export function AboutPage() {
             </ul>
           </section>
 
-          <section className="card p-6" aria-labelledby="limits-heading">
+          <section className="border-t border-ink/25 pt-6" aria-labelledby="limits-heading">
             <h2 id="limits-heading" className="flex items-center gap-2 text-xl">
               <Info className="h-5 w-5 text-brand" aria-hidden="true" /> What this is not
             </h2>
@@ -129,7 +129,7 @@ export function AboutPage() {
         </div>
 
         <div className="space-y-6">
-          <section className="card p-6" aria-labelledby="credits-heading">
+          <section className="border-t border-ink/25 pt-6" aria-labelledby="credits-heading">
             <h2 id="credits-heading" className="flex items-center gap-2 text-xl">
               <GraduationCap className="h-5 w-5 text-brand" aria-hidden="true" /> People
             </h2>
@@ -148,7 +148,7 @@ export function AboutPage() {
             </p>
           </section>
 
-          <section className="card p-6" aria-labelledby="fonts-heading">
+          <section className="border-t border-ink/25 pt-6" aria-labelledby="fonts-heading">
             <h2 id="fonts-heading" className="flex items-center gap-2 text-xl">
               <Layers className="h-5 w-5 text-brand" aria-hidden="true" /> Typefaces
             </h2>
@@ -187,7 +187,7 @@ export function AboutPage() {
             </p>
           </section>
 
-          <section className="card p-6" aria-labelledby="timeline-heading">
+          <section className="border-t border-ink/25 pt-6" aria-labelledby="timeline-heading">
             <h2 id="timeline-heading" className="text-xl">
               Timeline
             </h2>
@@ -215,7 +215,7 @@ export function AboutPage() {
             </ol>
           </section>
 
-          <section className="card p-6" aria-labelledby="repo-heading">
+          <section className="border-t border-ink/25 pt-6" aria-labelledby="repo-heading">
             <h2 id="repo-heading" className="flex items-center gap-2 text-xl">
               <BookOpen className="h-5 w-5 text-brand" aria-hidden="true" /> Repository
             </h2>

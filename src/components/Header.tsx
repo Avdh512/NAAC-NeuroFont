@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { Accessibility, Github, Menu, Settings, Sun, Moon, X } from 'lucide-react';
+import { Accessibility, Menu, Moon, PenLine, Settings, Sun, X } from 'lucide-react';
 import { usePreferences } from '../context/preferences-context';
 import { Logo } from './ui/Logo';
 import { A11yPanel } from './A11yPanel';
+import { LinkButton } from './ui/Button';
 import { cn } from '../lib/cn';
 import { REPO_URL } from '../core/meta';
 
@@ -21,8 +22,6 @@ export function Header() {
   const [a11yOpen, setA11yOpen] = useState(false);
   const { preferences, resolvedTheme, setPreference } = usePreferences();
   const location = useLocation();
-  // Tie the menu to the route it was opened on: navigation closes it without
-  // a state-setting effect.
   const menuOpen = menuPath === location.pathname;
   const closeMenu = () => setMenuPath(null);
   const toggleMenu = () => setMenuPath(menuOpen ? null : location.pathname);
@@ -38,26 +37,28 @@ export function Header() {
 
   const linkClass = ({ isActive }: { isActive: boolean }) =>
     cn(
-      'rounded-md px-3 py-2 text-sm font-semibold transition-colors',
-      isActive ? 'bg-brand/10 text-brand' : 'text-muted hover:bg-surface-2 hover:text-ink',
+      'border-b-2 pb-1 pt-0.5 font-heading text-sm font-medium tracking-tight transition-colors',
+      isActive
+        ? 'border-accent text-ink'
+        : 'border-transparent text-muted hover:border-line hover:text-ink',
     );
 
   return (
     <header className="site-header">
-      <div className="container-nf flex h-16 items-center justify-between gap-3">
-        <Link to="/" className="flex shrink-0 items-center gap-2.5 rounded-md py-1">
-          <Logo className="h-9 w-9" />
-          <span className="flex flex-col leading-none">
-            <span className="font-display text-lg font-semibold tracking-tight text-ink">
+      <div className="container-nf flex h-16 items-center justify-between gap-2 sm:h-[4.5rem] sm:gap-4">
+        <Link to="/" className="flex min-w-0 shrink-0 items-center gap-2.5">
+          <Logo className="h-9 w-9 shrink-0 sm:h-10 sm:w-10" />
+          <span className="flex min-w-0 flex-col leading-none max-[300px]:hidden">
+            <span className="font-display text-xl font-semibold tracking-tight text-ink sm:text-2xl">
               NeuroFont
             </span>
-            <span className="mt-1 text-[0.62rem] font-bold uppercase tracking-[0.18em] text-muted">
+            <span className="mt-1 hidden font-mono text-[0.58rem] font-bold uppercase tracking-[0.22em] text-muted sm:block">
               write + read
             </span>
           </span>
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-5 lg:flex">
           {NAV.map((item) => (
             <NavLink key={item.to} to={item.to} end={item.end} className={linkClass}>
               {item.label}
@@ -66,9 +67,12 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-1.5">
+          <LinkButton to="/write" variant="accent" size="sm" className="hidden md:inline-flex">
+            <PenLine className="h-4 w-4" aria-hidden="true" /> Open studio
+          </LinkButton>
           <button
             type="button"
-            className="icon-btn"
+            className="icon-btn hidden sm:inline-flex"
             onClick={() => setPreference('theme', resolvedTheme === 'dark' ? 'light' : 'dark')}
             aria-label={resolvedTheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
           >
@@ -91,22 +95,13 @@ export function Header() {
           <NavLink
             to="/settings"
             className={({ isActive }) =>
-              cn('icon-btn hidden sm:inline-flex', isActive && 'bg-surface-2')
+              cn('icon-btn hidden sm:inline-flex', isActive && 'border-ink bg-surface-2')
             }
             aria-label="Profiles and settings"
             title="Profiles and settings"
           >
             <Settings className="h-5 w-5" aria-hidden="true" />
           </NavLink>
-          <a
-            href={REPO_URL}
-            target="_blank"
-            rel="noreferrer noopener"
-            className="icon-btn hidden lg:inline-flex"
-            aria-label="NeuroFont on GitHub (opens in a new tab)"
-          >
-            <Github className="h-5 w-5" aria-hidden="true" />
-          </a>
           <button
             type="button"
             className="icon-btn lg:hidden"
@@ -128,7 +123,7 @@ export function Header() {
         <nav
           id="mobile-nav"
           aria-label="Mobile"
-          className="border-t border-line bg-surface px-4 pb-4 pt-2 lg:hidden"
+          className="border-t border-line bg-canvas px-4 pb-5 pt-2 lg:hidden"
         >
           <ul className="flex flex-col">
             {NAV.map((item) => (
@@ -139,8 +134,10 @@ export function Header() {
                   onClick={closeMenu}
                   className={({ isActive }) =>
                     cn(
-                      'block rounded-md px-3 py-3 text-base font-semibold',
-                      isActive ? 'bg-brand/10 text-brand' : 'text-ink hover:bg-surface-2',
+                      'block border-l-2 px-4 py-3 font-heading text-base font-medium',
+                      isActive
+                        ? 'border-accent bg-surface-2 text-ink'
+                        : 'border-transparent text-ink hover:border-line hover:bg-surface-2',
                     )
                   }
                 >
@@ -152,7 +149,7 @@ export function Header() {
               <NavLink
                 to="/settings"
                 onClick={closeMenu}
-                className="block rounded-md px-3 py-3 text-base font-semibold text-ink hover:bg-surface-2"
+                className="block border-l-2 border-transparent px-4 py-3 font-heading text-base font-medium text-ink hover:border-line hover:bg-surface-2"
               >
                 Profiles &amp; settings
               </NavLink>
@@ -162,12 +159,15 @@ export function Header() {
                 href={REPO_URL}
                 target="_blank"
                 rel="noreferrer noopener"
-                className="flex items-center gap-2 rounded-md px-3 py-3 text-base font-semibold text-ink hover:bg-surface-2"
+                className="block border-l-2 border-transparent px-4 py-3 font-heading text-base font-medium text-ink hover:border-line hover:bg-surface-2"
               >
-                <Github className="h-5 w-5" aria-hidden="true" /> GitHub
+                GitHub
               </a>
             </li>
           </ul>
+          <LinkButton to="/write" variant="accent" className="mt-3 w-full" onClick={closeMenu}>
+            <PenLine className="h-4 w-4" aria-hidden="true" /> Open the studio
+          </LinkButton>
         </nav>
       ) : null}
 

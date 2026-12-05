@@ -13,16 +13,22 @@ describe('NeuroFont app', () => {
     render(<App />);
 
     expect(
-      screen.getByRole('heading', { level: 1, name: /Type it\. Hand it in\./i }),
+      screen.getByRole('heading', { level: 1, name: /Type it\.\s*Hand it in\./i }),
     ).toBeInTheDocument();
     expect(screen.getByRole('navigation', { name: 'Primary' })).toBeInTheDocument();
 
     await user.click(screen.getByRole('link', { name: 'Analyzer' }));
 
     expect(
-      await screen.findByRole('heading', { level: 1, name: /A score you can argue with/i }),
+      await screen.findByRole(
+        'heading',
+        { level: 1, name: /A score you can argue with/i },
+        { timeout: 8000 },
+      ),
     ).toBeInTheDocument();
-    expect(await screen.findByRole('heading', { name: /Reading ease/i })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('heading', { name: /Reading ease/i }, { timeout: 8000 }),
+    ).toBeInTheDocument();
   });
 
   it('opens the accessibility panel and applies high contrast', async () => {

@@ -42,7 +42,7 @@ export function ContrastChecker({ preset }: { preset: ReadingPreset }) {
             value={ink}
             onChange={(event) => setInk(event.target.value)}
           />
-          <code className="mt-1 block text-xs text-muted">{ink}</code>
+          <code className="mt-1 block font-mono text-[0.62rem] text-muted">{ink}</code>
         </div>
         <div>
           <label htmlFor="contrast-paper" className="label text-xs">
@@ -54,18 +54,18 @@ export function ContrastChecker({ preset }: { preset: ReadingPreset }) {
             value={paper}
             onChange={(event) => setPaper(event.target.value)}
           />
-          <code className="mt-1 block text-xs text-muted">{paper}</code>
+          <code className="mt-1 block font-mono text-[0.62rem] text-muted">{paper}</code>
         </div>
       </div>
 
-      <div className="mt-4 rounded-lg border p-4" style={{ backgroundColor: paper, color: ink }}>
+      <div className="mt-4 border p-4" style={{ backgroundColor: paper, color: ink }}>
         <p className="text-base leading-relaxed">
           The quick brown fox jumps over the lazy dog. Sample text at {preset.sizePx}px.
         </p>
       </div>
 
       <div className="mt-4 flex flex-wrap items-center gap-2">
-        <span className="font-display text-2xl font-semibold tabular-nums text-ink">
+        <span className="font-display text-3xl font-semibold tabular-nums text-ink">
           {ratio.toFixed(2)}:1
         </span>
         <Badge tone={passes ? 'success' : 'danger'}>

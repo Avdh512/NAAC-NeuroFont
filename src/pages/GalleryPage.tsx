@@ -70,12 +70,12 @@ function FontCard({ font }: { font: FontDefinition }) {
 
   return (
     <article className="card flex flex-col overflow-hidden" aria-labelledby={`font-${font.id}`}>
-      <div className="flex flex-wrap items-start justify-between gap-2 p-5 pb-3">
+      <div className="flex flex-wrap items-start justify-between gap-2 px-5 py-4">
         <div>
-          <h2 id={`font-${font.id}`} className="text-lg">
+          <h2 id={`font-${font.id}`} className="font-display text-2xl font-semibold">
             {font.name}
           </h2>
-          <p className="mt-0.5 text-xs text-muted">
+          <p className="mt-1 font-mono text-[0.58rem] uppercase tracking-[0.1em] text-muted">
             {font.family} · {font.weights.join(', ')} · {font.source}
           </p>
         </div>
@@ -90,8 +90,8 @@ function FontCard({ font }: { font: FontDefinition }) {
       <div
         className={
           isHand
-            ? 'mx-5 rounded-md border border-[#e4dccb] px-4 py-4'
-            : 'nf-reading nf-tint mx-5 rounded-md border border-line px-4 py-5'
+            ? 'border-y border-[#e4dccb] px-5 py-5'
+            : 'nf-reading nf-tint border-y border-line px-5 py-6'
         }
         style={style}
         lang={isHindi ? 'hi' : 'en'}
@@ -203,19 +203,33 @@ export function GalleryPage() {
         </>
       }
     >
-      <div className="flex flex-wrap items-center gap-2" role="group" aria-label="Filter fonts">
-        {FILTERS.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            aria-pressed={filter === item.id}
-            onClick={() => setFilter(item.id)}
-            className={cn('chip text-sm', filter === item.id && 'chip-active')}
-          >
-            {item.label}
-          </button>
-        ))}
-        <span className="text-xs text-muted" role="status">
+      <div
+        className="flex flex-wrap items-center justify-between gap-4 border-b border-line pb-2"
+        role="group"
+        aria-label="Filter fonts"
+      >
+        <div className="flex flex-wrap items-center gap-4">
+          {FILTERS.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={filter === item.id}
+              onClick={() => setFilter(item.id)}
+              className={cn(
+                'border-b-2 pb-2 font-mono text-[0.62rem] font-bold uppercase tracking-[0.1em] transition-colors',
+                filter === item.id
+                  ? 'border-accent text-ink'
+                  : 'border-transparent text-muted hover:text-ink',
+              )}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+        <span
+          className="pb-2 font-mono text-[0.58rem] uppercase tracking-[0.1em] text-muted"
+          role="status"
+        >
           {fonts.length} shown
         </span>
       </div>
@@ -226,42 +240,41 @@ export function GalleryPage() {
         ))}
       </div>
 
-      <section className="mt-8 grid gap-4 lg:grid-cols-3">
-        <div className="card p-5">
-          <h2 className="flex items-center gap-2 text-base">
-            <Info className="h-4 w-4 text-brand" aria-hidden="true" /> Why these faces
+      <section className="mt-12 grid gap-px border-y border-line bg-line lg:grid-cols-3">
+        <div className="bg-canvas p-6">
+          <h2 className="flex items-center gap-2 font-mono text-[0.62rem] font-bold uppercase tracking-[0.12em] text-ink">
+            <Info className="h-3.5 w-3.5 text-brand" aria-hidden="true" /> Why these faces
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted">
+          <p className="mt-3 text-sm leading-relaxed text-muted">
             Caveat, Patrick Hand, Shadows Into Light, Indie Flower and Kalam cover handwriting;
             Atkinson Hyperlegible, Andika, Lexend, Inter and Noto Sans Devanagari cover reading.
             Each has a job.
           </p>
         </div>
-        <div className="card p-5">
-          <h2 className="flex items-center gap-2 text-base">
-            <Download className="h-4 w-4 text-brand" aria-hidden="true" /> The font engine
+        <div className="bg-canvas p-6">
+          <h2 className="flex items-center gap-2 font-mono text-[0.62rem] font-bold uppercase tracking-[0.12em] text-ink">
+            <Download className="h-3.5 w-3.5 text-brand" aria-hidden="true" /> The font engine
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted">
+          <p className="mt-3 text-sm leading-relaxed text-muted">
             <code className="font-mono text-xs">npm run fonts</code> copies the exact WOFF2 subsets
             the app loads, converts them to TTF with fontTools, writes SHA-256 hashes, and ships the
-            licences. Those files are what the download buttons serve.
+            licences.
           </p>
         </div>
-        <div className="card p-5">
-          <h2 className="flex items-center gap-2 text-base">
-            <ArrowUpRight className="h-4 w-4 text-brand" aria-hidden="true" /> Hindi, without fake
-            scores
+        <div className="bg-canvas p-6">
+          <h2 className="flex items-center gap-2 font-mono text-[0.62rem] font-bold uppercase tracking-[0.12em] text-ink">
+            <ArrowUpRight className="h-3.5 w-3.5 text-brand" aria-hidden="true" /> Hindi, without
+            fake scores
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted">
+          <p className="mt-3 text-sm leading-relaxed text-muted">
             Kalam writes Hindi and English by hand; Noto Sans Devanagari covers Hindi reading. The
-            analyzer shows surface stats for Hindi and refuses to apply English readability formulas
-            to it.
+            analyzer shows surface stats and refuses to apply English formulas.
           </p>
           {hindi ? (
             <Button
               variant="secondary"
               size="sm"
-              className="mt-3"
+              className="mt-4"
               onClick={() => {
                 replacePreset({ ...preset, fontId: 'neurofont-hindi', weight: 400 });
                 navigate('/playground');
@@ -273,11 +286,10 @@ export function GalleryPage() {
         </div>
       </section>
 
-      <p className="mt-6 text-xs leading-relaxed text-muted">
-        Downloads are the subset files used by the interface, not the full upstream families. If you
-        need more weights or scripts, install the original package or visit the foundry. Licence
-        texts are in <code className="font-mono">public/fonts/licenses/</code>; the generated
-        manifest records size and SHA-256 for every file. The gallery never labels a baseline as an
+      <p className="mt-6 max-w-3xl border-l-2 border-accent pl-4 text-xs leading-relaxed text-muted">
+        Downloads are the subset files used by the interface, not the full upstream families.
+        Licence texts are in <code className="font-mono">public/fonts/licenses/</code>; the manifest
+        records size and SHA-256 for every file. The gallery never labels a baseline as an
         accessibility font.
       </p>
     </PageShell>
