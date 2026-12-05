@@ -30,6 +30,7 @@ A complete rebuild of the 2024 NAAC prototype. The original text-to-handwriting 
 
 ### Changed
 
+- Handwriting settings now use `neurofont.handwriting.v2`, so the new classic default is not shadowed by an older Caveat preset.
 - Default handwriting output now matches the original Type-To-Write page: Homemade Apple, deep blue `#000F55` ink, grey `#EDEDED` scanned paper, `#999` ruled lines and the `#FF8C9F` margin, with no date by default.
 - Repository restructured into `src/`, `api/`, `extension/`, `docs/`, `tests/`, `research/`, `assets/`, `legacy/`.
 - 2024 archive flattened into `legacy/`; the nested duplicate tree was removed.

@@ -11,7 +11,7 @@ import type { StorageLike } from './profiles';
 
 export type PageSize = 'a4' | 'letter';
 
-export const HANDWRITING_STORAGE_KEY = 'neurofont.handwriting.v1';
+export const HANDWRITING_STORAGE_KEY = 'neurofont.handwriting.v2';
 
 export interface HandwritingSettings {
   fontId: string;
