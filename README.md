@@ -85,7 +85,7 @@ Paste the answer once, pick a hand, export a PDF. Then make the text easier to r
 <img src="assets/handwriting-sample.jpg" width="470" alt="A real A4 export: deep blue Homemade Apple cursive on grey scanned ruled paper with a pink margin">
 
 <br>
-<sub>A real export from the studio: 128 words, 15 lines, one A4 page, 250 KB PDF. No screenshots of fake data.</sub>
+<sub>A real export from the studio: 128 words, 18 lines, one A4 page. No screenshots of fake data.</sub>
 
 </div>
 
@@ -95,7 +95,7 @@ Three steps. No signup. No hand cramp.
 
 1. **Paste the answer** into the studio.
 2. **Pick a hand, ink and paper** — Homemade Apple for the classic Type-To-Write look, Patrick Hand if the teacher must actually read it.
-3. **Set the date and download the PDF.** Multi-page works; the page is A4 or US Letter.
+3. **Set the date if you need one, then download the PDF.** Multi-page works; the page is A4 or US Letter.
 
 Then, if the answer is also hard to read, switch to the reading lab and fix the sentences. Yes, we thought of that too.
 
