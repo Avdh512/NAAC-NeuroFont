@@ -1,0 +1,12 @@
+services:
+  neurofont:
+    build: .
+    container_name: neurofont
+    ports:
+      - '8787:8787'
+    environment:
+      PORT: '8787'
+      NODE_ENV: production
+      RATE_LIMIT_MAX: '60'
+      RATE_LIMIT_WINDOW_MS: '60000'
+    restart: unless-stopped

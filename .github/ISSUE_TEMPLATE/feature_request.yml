@@ -1,0 +1,46 @@
+name: Feature request
+description: Propose a capability, font, or research direction.
+title: '[feat] '
+labels: ['enhancement']
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem
+      description: What are you trying to do that the current app makes hard?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Describe the smallest version that would help.
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Handwriting studio
+        - Reading / typography
+        - Analyzer
+        - Profiles
+        - API
+        - Extension
+        - Research
+        - Docs
+    validations:
+      required: true
+  - type: textarea
+    id: claims
+    attributes:
+      label: Evidence or claims
+      description: If this involves a readability or accessibility claim, name the source or say that it is untested.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I searched existing issues
+        - label: This does not require a new non-permissive font or asset

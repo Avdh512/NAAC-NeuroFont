@@ -1,0 +1,21 @@
+file,family,label,category,weight,latin,latinCoverage,unitsPerEm,ascender,descender,xHeight,capHeight,avgAdvancePx,charsPerLine,wordsPerLine,glyphs,devanagari
+andika-latin-400-normal.ttf,Andika,Andika 400,reading,400,True,1.0,2048,2500,-800,0.5078,0.7251,8.91,69.6,13.6,251,False
+andika-latin-700-normal.ttf,Andika,Andika 700,reading,700,True,1.0,2048,2500,-800,0.5078,0.7251,9.36,66.3,13.0,251,False
+atkinson-hyperlegible-latin-400-normal.ttf,Atkinson Hyperlegible,Atkinson Hyperlegible 400,reading,400,True,1.0,1000,950,-290,0.496,0.668,8.47,73.2,14.3,241,False
+atkinson-hyperlegible-latin-700-normal.ttf,Atkinson Hyperlegible,Atkinson Hyperlegible 700,reading,700,True,1.0,1000,950,-290,0.496,0.668,9.22,67.3,13.2,241,False
+caveat-latin-400-normal.ttf,Caveat,Caveat 400,handwriting,400,True,1.0,1000,960,-300,0.4,0.61,6.48,95.6,18.7,352,False
+caveat-latin-700-normal.ttf,Caveat,Caveat 700,handwriting,700,True,1.0,1000,960,-300,0.4,0.61,6.59,94.0,18.4,352,False
+indie-flower-latin-400-normal.ttf,Indie Flower,Indie Flower 400,handwriting,400,True,1.0,1024,994,-500,0.3652,0.5732,8.08,76.8,15.0,216,False
+inter-latin-400-normal.ttf,Inter,Inter 400,reading,400,True,1.0,2048,1984,-494,0.5459,0.7275,9.13,67.9,13.3,518,False
+inter-latin-700-normal.ttf,Inter,Inter 700,reading,700,True,1.0,2048,1984,-494,0.5459,0.7275,9.41,65.9,12.9,518,False
+kalam-devanagari-400-normal.ttf,Kalam,Kalam 400,handwriting,400,False,0.153,1000,1063,-531,0.526,0.739,,,,698,True
+kalam-devanagari-700-normal.ttf,Kalam,Kalam 700,handwriting,700,False,0.153,1000,1063,-531,0.541,0.76,,,,697,True
+kalam-latin-400-normal.ttf,Kalam,Kalam 400,handwriting,400,True,1.0,1000,1063,-531,0.526,0.739,8.28,74.9,14.7,223,False
+kalam-latin-700-normal.ttf,Kalam,Kalam 700,handwriting,700,True,1.0,1000,1063,-531,0.541,0.76,8.77,70.7,13.9,223,False
+lexend-latin-400-normal.ttf,Lexend,Lexend 400,reading,400,True,1.0,1000,1000,-250,0.525,0.7,9.41,65.9,12.9,290,False
+lexend-latin-600-normal.ttf,Lexend SemiBold,Lexend SemiBold 600,reading,600,True,1.0,1000,1000,-250,0.525,0.7,9.78,63.4,12.4,290,False
+lexend-latin-700-normal.ttf,Lexend,Lexend 700,reading,700,True,1.0,1000,1000,-250,0.525,0.7,9.96,62.3,12.2,290,False
+noto-sans-devanagari-devanagari-400-normal.ttf,Noto Sans Devanagari,Noto Sans Devanagari 400,reading,400,False,0.153,1000,896,-408,0.536,0.622,,,,769,True
+noto-sans-devanagari-devanagari-600-normal.ttf,Noto Sans Devanagari SemiBold,Noto Sans Devanagari SemiBold 600,reading,600,False,0.153,1000,896,-408,0.536,0.622,,,,769,True
+patrick-hand-latin-400-normal.ttf,Patrick Hand,Patrick Hand 400,handwriting,400,True,1.0,1000,1042,-312,0.467,0.661,6.92,89.6,17.6,228,False
+shadows-into-light-latin-400-normal.ttf,Shadows Into Light,Shadows Into Light 400,handwriting,400,True,1.0,1024,1203,-442,0.6016,0.6328,7.2,86.1,16.9,216,False

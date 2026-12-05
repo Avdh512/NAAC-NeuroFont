@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security report
+    url: https://github.com/Avdh512/NAAC-NeuroFont/security/advisories/new
+    about: Please report vulnerabilities privately, not in a public issue.
+  - name: Read the docs first
+    url: https://github.com/Avdh512/NAAC-NeuroFont/tree/main/docs
+    about: Architecture, API, accessibility, research and legacy notes.

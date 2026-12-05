@@ -1,0 +1,67 @@
+/* Design tokens — "paper, ink, amber".
+   Generated direction from ui-ux-pro-max: Swiss Modernism 2.0, book brown +
+   page amber. Adapted for WCAG AA and for a readability product: the body font
+   stays Atkinson Hyperlegible instead of the generic serif pairing.
+   Every text pair below is checked in tests/core/tokens.test.ts. */
+:root {
+  color-scheme: light;
+  --c-canvas: 255 251 235;
+  --c-surface: 255 255 255;
+  --c-surface-2: 245 238 222;
+  --c-ink: 28 25 23;
+  --c-muted: 87 83 78;
+  --c-line: 222 211 191;
+  --c-brand: 146 64 14;
+  --c-brand-ink: 255 255 255;
+  --c-accent: 217 119 6;
+  --c-accent-ink: 28 25 23;
+  --c-inverse-accent: 246 193 119;
+  --c-danger: 185 28 28;
+  --c-warning: 146 64 14;
+  --c-success: 22 101 52;
+  --c-focus: 29 78 216;
+  --shadow-card: none;
+  --shadow-lift: 6px 6px 0 rgb(var(--c-accent) / 0.9);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --c-canvas: 24 21 19;
+  --c-surface: 36 32 29;
+  --c-surface-2: 51 45 40;
+  --c-ink: 247 242 231;
+  --c-muted: 203 193 178;
+  --c-line: 76 67 58;
+  --c-brand: 243 198 119;
+  --c-brand-ink: 36 26 11;
+  --c-accent: 245 158 11;
+  --c-accent-ink: 28 25 23;
+  --c-inverse-accent: 146 64 14;
+  --c-danger: 252 165 165;
+  --c-warning: 252 211 77;
+  --c-success: 134 239 172;
+  --c-focus: 147 197 253;
+  --shadow-card: none;
+  --shadow-lift: 6px 6px 0 rgb(var(--c-brand) / 0.6);
+}
+
+[data-contrast='high'] {
+  color-scheme: dark;
+  --c-canvas: 0 0 0;
+  --c-surface: 0 0 0;
+  --c-surface-2: 17 17 17;
+  --c-ink: 255 255 255;
+  --c-muted: 242 242 242;
+  --c-line: 255 255 255;
+  --c-brand: 255 212 0;
+  --c-brand-ink: 0 0 0;
+  --c-accent: 255 212 0;
+  --c-accent-ink: 0 0 0;
+  --c-inverse-accent: 0 0 0;
+  --c-danger: 255 158 158;
+  --c-warning: 255 212 0;
+  --c-success: 167 255 176;
+  --c-focus: 255 212 0;
+  --shadow-card: none;
+  --shadow-lift: none;
+}
