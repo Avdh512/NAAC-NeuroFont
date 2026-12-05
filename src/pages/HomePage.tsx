@@ -77,7 +77,7 @@ const FEATURES = [
     id: '05',
     icon: Layers,
     title: 'Open font engine',
-    body: 'Ten faces, all SIL OFL 1.1: five hands and five reading faces. WOFF2, TTF, licences and a hash manifest.',
+    body: 'Eleven open faces: six hands (including the original Homemade Apple) and five reading faces. WOFF2, TTF, licences and a hash manifest.',
     to: '/gallery',
     cta: 'Browse the fonts',
     tone: 'plain',
@@ -198,31 +198,25 @@ export function HomePage() {
 
                 {mode === 'handwriting' ? (
                   <div
-                    className="relative overflow-hidden border border-[#e4dccb] text-[#123A8F]"
+                    className="relative overflow-hidden border border-[#d6d6d0] text-[#000F55]"
                     style={{
-                      backgroundColor: '#FDFBF4',
+                      backgroundColor: '#EDEDEA',
                       backgroundImage:
-                        'repeating-linear-gradient(to bottom, transparent 0 33px, rgba(68,102,140,0.20) 33px 34px)',
+                        'repeating-linear-gradient(to bottom, transparent 0 33px, rgba(153,153,153,0.55) 33px 34px)',
                       backgroundPosition: '0 18px',
                     }}
                     aria-label="Handwriting output specimen on ruled paper"
                   >
                     <div
-                      className="absolute bottom-0 left-11 top-0 w-px bg-[#b05252]/45"
+                      className="absolute bottom-0 left-11 top-0 w-0.5 bg-[#ff8c9f]"
                       aria-hidden="true"
                     />
                     <div className="p-5 pl-14">
                       <p
-                        className="text-right text-lg"
-                        style={{ fontFamily: '"Caveat", cursive', transform: 'rotate(-1.5deg)' }}
-                      >
-                        05/12/2026
-                      </p>
-                      <p
-                        className="mt-1 whitespace-pre-line"
+                        className="whitespace-pre-line"
                         style={{
-                          fontFamily: '"Caveat", cursive',
-                          fontSize: 25,
+                          fontFamily: '"Homemade Apple", cursive',
+                          fontSize: 20,
                           lineHeight: '34px',
                         }}
                       >
@@ -244,7 +238,7 @@ export function HomePage() {
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-2 font-mono text-[0.58rem] uppercase tracking-[0.12em] text-muted">
                   <span>
                     {mode === 'handwriting'
-                      ? 'Caveat · 30px · royal blue'
+                      ? 'Homemade Apple · 30px · blue ink'
                       : 'Atkinson · AA checked'}
                   </span>
                   <Link
@@ -267,7 +261,7 @@ export function HomePage() {
         <div className="container-nf grid grid-cols-2 gap-y-6 py-7 sm:grid-cols-4">
           {[
             { value: `${HANDWRITING_FONTS.length}`, label: 'handwriting hands', icon: PenLine },
-            { value: `${FONTS.length}`, label: 'open faces, all OFL', icon: Type },
+            { value: `${FONTS.length}`, label: 'open faces, open licences', icon: Type },
             { value: 'PNG + PDF', label: 'multi-page export', icon: FileImage },
             { value: '0', label: 'accounts required', icon: ShieldCheck },
           ].map((item) => (
@@ -465,11 +459,12 @@ export function HomePage() {
           <div>
             <div className="section-index">04 / Open by default</div>
             <h2 className="mt-6 text-4xl leading-[1.02] sm:text-5xl">
-              Ten faces. Zero licence traps.
+              Eleven faces. Zero licence traps.
             </h2>
             <p className="mt-4 max-w-md text-base leading-relaxed text-muted">
-              Five handwriting hands for output, five reading faces for the lab. Every file is SIL
-              OFL 1.1 and every download has a licence next to it.
+              Six handwriting hands for output, five reading faces for the lab. Every file is openly
+              licensed: ten under SIL OFL 1.1, Homemade Apple under Apache-2.0, and every download
+              has a licence next to it.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <LinkButton to="/gallery" variant="secondary" size="sm">

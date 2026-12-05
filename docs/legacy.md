@@ -24,7 +24,7 @@ These were present at commit `8e9b81b` and were removed during the 2026 overhaul
 - **`Stork Delivery.ttf`** — “Copyright (c) 2023 by Misti’s Fonts. All rights reserved.” Redistribution is not permitted.
 - **`recorded.wav` and `recorded1.wav`** — personal voice recordings, not needed to run or understand the project. The transcripts remain.
 
-The current handwriting studio ships only SIL OFL 1.1 faces, so every download is redistributable.
+The current handwriting studio ships only openly licensed faces (ten SIL OFL 1.1 plus Homemade Apple Apache-2.0), so every download is redistributable.
 
 ## Privacy
 

@@ -594,12 +594,13 @@ npm run research
             </div>
           </DocSection>
 
-          <DocSection id="license" eyebrow="Legal" title="MIT code, OFL fonts">
+          <DocSection id="license" eyebrow="Legal" title="MIT code, open fonts">
             <p>
-              Application code is MIT licensed. Bundled fonts are SIL Open Font License 1.1; licence
-              texts ship in <code className="font-mono">public/fonts/licenses/</code>. The archived
-              Type-To-Write app keeps its LGPL-2.1 licence. The original report and poster belong to
-              their authors.
+              Application code is MIT licensed. Ten bundled fonts are SIL Open Font License 1.1 and
+              Homemade Apple is Apache-2.0; licence texts ship in
+              <code className="font-mono">public/fonts/licenses/</code>. The archived Type-To-Write
+              app keeps its LGPL-2.1 licence. The original report and poster belong to their
+              authors.
             </p>
             <p>
               NeuroFont is independent of the Braille Institute, Google, SIL, and the Lexend

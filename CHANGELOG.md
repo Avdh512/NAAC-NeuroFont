@@ -12,9 +12,9 @@ A complete rebuild of the 2024 NAAC prototype. The original text-to-handwriting 
 
 ### Added
 
-- **Handwriting studio** (`/write`): five open handwriting faces, custom font upload, six ink presets, paper/rule/margin/date/scanned controls, size/leading/offset/word-spacing sliders, A4 and US Letter, multi-page layout, PNG and PDF export, CSS export, symbol palette, live canvas preview and page navigation.
+- **Handwriting studio** (`/write`): six open handwriting faces, custom font upload, six ink presets, paper/rule/margin/date/scanned controls, size/leading/offset/word-spacing sliders, A4 and US Letter, multi-page layout, PNG and PDF export, CSS export, symbol palette, live canvas preview and page navigation.
 - **Handwriting core** (`src/core/handwriting.ts`): pure wrapping, pagination, geometry and settings normalisation, with unit tests.
-- **Font pack**: 5 handwriting + 5 reading faces, all SIL OFL 1.1; WOFF2 and TTF with SHA-256 manifest and licence texts.
+- **Font pack**: 6 handwriting + 5 reading faces (ten SIL OFL 1.1, Homemade Apple Apache-2.0); WOFF2 and TTF with SHA-256 manifest and licence texts.
 - **Reading playground**: side-by-side NeuroFont vs baseline, eight live typography controls, colour schemes, preset save/export.
 - **Readability analyzer**: Flesch, Flesch–Kincaid, Gunning Fog, SMOG, Coleman–Liau, ARI, surface statistics, sentence diagnostics and plain-language suggestions; English-only guard for other scripts.
 - **Accessibility checker**: ten setup checks with WCAG criteria and fixes; computed-style page audit.
@@ -30,6 +30,7 @@ A complete rebuild of the 2024 NAAC prototype. The original text-to-handwriting 
 
 ### Changed
 
+- Default handwriting output now matches the original Type-To-Write page: Homemade Apple, deep blue `#000F55` ink, grey `#EDEDED` scanned paper, `#999` ruled lines and the `#FF8C9F` margin, with no date by default.
 - Repository restructured into `src/`, `api/`, `extension/`, `docs/`, `tests/`, `research/`, `assets/`, `legacy/`.
 - 2024 archive flattened into `legacy/`; the nested duplicate tree was removed.
 - UI rebuilt with React 19 + Vite 8 + Tailwind CSS and WCAG AA tokens.

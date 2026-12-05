@@ -4,18 +4,18 @@ The studio turns typed text into a handwritten page and exports it. This documen
 
 ## Inputs
 
-| Setting               | Range                 | Notes                                                                         |
-| --------------------- | --------------------- | ----------------------------------------------------------------------------- |
-| Hand                  | 5 bundled + custom    | Open OFL faces: Caveat, Patrick Hand, Shadows Into Light, Indie Flower, Kalam |
-| Size                  | 20–46 px (page units) | A4 is 1240 px wide at ~150 dpi, so 30 px ≈ 14.4 pt printed                    |
-| Line spacing          | 1.4–2.4×              | Drives both the rule pitch and the baseline step                              |
-| Ink                   | 6 presets + custom    | Any `#rgb`/`#rrggbb`                                                          |
-| Paper                 | white / cream / ivory | Independent of the site theme                                                 |
-| Rules · margin · date | toggles               | Drawn into the page canvas                                                    |
-| Scanned lighting      | toggle                | Deterministic grain, diagonal light, vignette                                 |
-| Page                  | A4 / US Letter        | 1240×1754 or 1275×1650                                                        |
-| Top offset            | 0–60 px               | Vertical alignment without changing the rule pitch                            |
-| Word spacing          | 0–10 px               | Canvas2D `wordSpacing` where supported                                        |
+| Setting               | Range                 | Notes                                                                                                  |
+| --------------------- | --------------------- | ------------------------------------------------------------------------------------------------------ |
+| Hand                  | 6 bundled + custom    | Open faces: Homemade Apple (Apache-2.0), Caveat, Patrick Hand, Shadows Into Light, Indie Flower, Kalam |
+| Size                  | 20–46 px (page units) | A4 is 1240 px wide at ~150 dpi, so 30 px ≈ 14.4 pt printed                                             |
+| Line spacing          | 1.4–2.4×              | Drives both the rule pitch and the baseline step                                                       |
+| Ink                   | 6 presets + custom    | Any `#rgb`/`#rrggbb`                                                                                   |
+| Paper                 | white / cream / ivory | Independent of the site theme                                                                          |
+| Rules · margin · date | toggles               | Drawn into the page canvas                                                                             |
+| Scanned lighting      | toggle                | Deterministic grain, diagonal light, vignette                                                          |
+| Page                  | A4 / US Letter        | 1240×1754 or 1275×1650                                                                                 |
+| Top offset            | 0–60 px               | Vertical alignment without changing the rule pitch                                                     |
+| Word spacing          | 0–10 px               | Canvas2D `wordSpacing` where supported                                                                 |
 
 ## Layout
 

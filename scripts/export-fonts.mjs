@@ -57,6 +57,11 @@ const PACKAGES = [
     ],
   },
   {
+    id: 'hand-homemade',
+    pkg: '@fontsource/homemade-apple',
+    files: ['homemade-apple-latin-400-normal'],
+  },
+  {
     id: 'hand-caveat',
     pkg: '@fontsource/caveat',
     files: ['caveat-latin-400-normal', 'caveat-latin-700-normal'],
@@ -90,7 +95,11 @@ const PACKAGES = [
 
 for (const dir of [woff2Dir, ttfDir, licenseDir]) mkdirSync(dir, { recursive: true });
 
-const manifest = { generatedAt: new Date().toISOString(), license: 'SIL OFL 1.1', fonts: [] };
+const manifest = {
+  generatedAt: new Date().toISOString(),
+  license: 'Mixed: SIL OFL 1.1 (10 faces) + Apache-2.0 (Homemade Apple)',
+  fonts: [],
+};
 const copied = [];
 
 for (const entry of PACKAGES) {
@@ -135,6 +144,7 @@ for (const { entry, file, bytes } of copied) {
   manifest.fonts.push({
     id: entry.id,
     package: entry.pkg,
+    license: entry.id === 'hand-homemade' ? 'Apache-2.0' : 'SIL OFL 1.1',
     weight: Number(file.match(/-(\d{3})-normal$/)?.[1] ?? 400),
     woff2: `fonts/woff2/${file}.woff2`,
     ttf: existsSync(join(ttfDir, ttfName)) ? `fonts/ttf/${ttfName}` : null,

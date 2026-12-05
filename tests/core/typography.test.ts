@@ -28,8 +28,8 @@ describe('font registry', () => {
           expect(existsSync(path.join(process.cwd(), 'public', relative)), relative).toBe(true);
         }
       }
-      expect(font.license).toBe('SIL OFL 1.1');
-      expect(font.licenseUrl).toContain('openfontlicense');
+      expect(['SIL OFL 1.1', 'Apache-2.0']).toContain(font.license);
+      expect(font.licenseUrl).toMatch(/openfontlicense\.org|apache\.org/);
     }
   });
 

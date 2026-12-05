@@ -115,7 +115,7 @@ export function Footer() {
 
       <div className="border-t border-canvas/15">
         <div className="container-nf flex flex-col items-start justify-between gap-2 py-5 font-mono text-[0.62rem] uppercase tracking-[0.12em] text-canvas/80 sm:flex-row sm:items-center">
-          <p>MIT licensed · v{APP_VERSION} · fonts under SIL OFL 1.1</p>
+          <p>MIT licensed · v{APP_VERSION} · 10 OFL + 1 Apache font</p>
           <p>Type it. Hand it in. Then make it easier to read.</p>
         </div>
       </div>

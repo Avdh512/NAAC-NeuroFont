@@ -193,7 +193,7 @@ export function GalleryPage() {
     <PageShell
       eyebrow="Font gallery & engine"
       title="Hands for writing. Faces for reading."
-      description="Five handwriting hands and five reading faces, all SIL OFL 1.1 and available as WOFF2 and TTF. NeuroFont does not claim to have drawn a new typeface: it is a system built on faces chosen for a job."
+      description="Six handwriting hands and five reading faces — ten OFL plus Homemade Apple under Apache-2.0 — all available as WOFF2 and TTF. NeuroFont does not claim to have drawn a new typeface: it is a system built on faces chosen for a job."
       actions={
         <>
           <Badge tone="brand">
@@ -246,9 +246,9 @@ export function GalleryPage() {
             <Info className="h-3.5 w-3.5 text-brand" aria-hidden="true" /> Why these faces
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted">
-            Caveat, Patrick Hand, Shadows Into Light, Indie Flower and Kalam cover handwriting;
-            Atkinson Hyperlegible, Andika, Lexend, Inter and Noto Sans Devanagari cover reading.
-            Each has a job.
+            Homemade Apple, Caveat, Patrick Hand, Shadows Into Light, Indie Flower and Kalam cover
+            handwriting; Atkinson Hyperlegible, Andika, Lexend, Inter and Noto Sans Devanagari cover
+            reading. Each has a job.
           </p>
         </div>
         <div className="bg-canvas p-6">

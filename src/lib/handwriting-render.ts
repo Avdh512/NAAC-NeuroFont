@@ -113,7 +113,7 @@ export function drawHandwritingPage(
   const step = geometry.lineHeightPx;
 
   if (settings.ruled) {
-    context.strokeStyle = 'rgba(68, 102, 140, 0.28)';
+    context.strokeStyle = 'rgba(153, 153, 153, 0.55)';
     context.lineWidth = 1;
     for (let index = 0; index <= geometry.linesPerPage; index += 1) {
       const y = Math.round(firstBaseline + settings.fontSizePx * 0.22 + index * step) + 0.5;
@@ -126,8 +126,8 @@ export function drawHandwritingPage(
   }
 
   if (settings.margin) {
-    context.strokeStyle = 'rgba(176, 82, 82, 0.5)';
-    context.lineWidth = 1.5;
+    context.strokeStyle = '#FF8C9F';
+    context.lineWidth = 2;
     context.beginPath();
     context.moveTo(geometry.marginLineX, geometry.top - 42);
     context.lineTo(geometry.marginLineX, geometry.height - geometry.bottom + 20);
@@ -160,9 +160,10 @@ export function drawHandwritingPage(
 
   if (settings.scanned) {
     const light = context.createLinearGradient(0, 0, geometry.width, geometry.height);
-    light.addColorStop(0, 'rgba(255,255,255,0.16)');
-    light.addColorStop(0.45, 'rgba(255,255,255,0)');
-    light.addColorStop(1, 'rgba(24,20,12,0.1)');
+    light.addColorStop(0, 'rgba(12, 12, 10, 0.34)');
+    light.addColorStop(0.34, 'rgba(255,255,255,0.09)');
+    light.addColorStop(0.66, 'rgba(255,255,255,0)');
+    light.addColorStop(1, 'rgba(24,20,12,0.12)');
     context.fillStyle = light;
     context.fillRect(0, 0, geometry.width, geometry.height);
 
@@ -175,7 +176,7 @@ export function drawHandwritingPage(
       geometry.width * 0.85,
     );
     vignette.addColorStop(0, 'rgba(0,0,0,0)');
-    vignette.addColorStop(1, 'rgba(30,24,14,0.07)');
+    vignette.addColorStop(1, 'rgba(30,24,14,0.12)');
     context.fillStyle = vignette;
     context.fillRect(0, 0, geometry.width, geometry.height);
   }

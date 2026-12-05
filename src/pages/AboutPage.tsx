@@ -25,7 +25,7 @@ export function AboutPage() {
           <Badge tone="brand">
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" /> v{APP_VERSION}
           </Badge>
-          <Badge tone="neutral">MIT · OFL fonts</Badge>
+          <Badge tone="neutral">MIT · open fonts</Badge>
         </>
       }
     >
@@ -165,7 +165,8 @@ export function AboutPage() {
               ))}
             </ul>
             <p className="mt-3 text-xs text-muted">
-              All bundled faces are SIL OFL 1.1. The archived Type-To-Write app is LGPL-2.1. See the{' '}
+              Ten bundled faces are SIL OFL 1.1; Homemade Apple is Apache-2.0. The archived
+              Type-To-Write app is LGPL-2.1. See the{' '}
               <a
                 className="font-semibold text-brand underline underline-offset-2"
                 href={`${REPO_URL}/blob/main/LICENSE`}

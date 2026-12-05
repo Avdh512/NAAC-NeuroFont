@@ -79,16 +79,16 @@ export const DEFAULT_HANDWRITING_SETTINGS: HandwritingSettings = {
   customFamily: null,
   fontSizePx: 30,
   lineHeight: 1.9,
-  inkColor: '#123A8F',
-  paperColor: '#FDFBF4',
+  inkColor: '#000F55',
+  paperColor: '#EDEDED',
   ruled: true,
   margin: true,
-  showDate: true,
+  showDate: false,
   dateText: today(),
   scanned: true,
   pageSize: 'a4',
   topOffset: 0,
-  wordSpacing: 2,
+  wordSpacing: 3,
 };
 
 function clamp(value: unknown, min: number, max: number, fallback: number): number {

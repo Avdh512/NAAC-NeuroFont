@@ -271,6 +271,30 @@ export const FONTS: FontDefinition[] = [
     ],
   },
   {
+    id: 'hand-homemade',
+    name: 'Homemade Apple',
+    shortName: 'Homemade',
+    family: 'Homemade Apple',
+    stack: '"Homemade Apple", "Caveat", cursive',
+    category: 'handwriting',
+    scripts: ['latin'],
+    weights: [400],
+    description:
+      'The original Type-To-Write default: a continuous cursive with looping ascenders and a natural rightward slope. This is the look the project started with.',
+    designedFor: 'The classic scanned-homework output, loops and all.',
+    source: 'Google Fonts (Apache-2.0)',
+    license: 'Apache-2.0',
+    licenseUrl: 'https://www.apache.org/licenses/LICENSE-2.0',
+    files: [
+      {
+        weight: 400,
+        style: 'normal',
+        woff2: 'fonts/woff2/homemade-apple-latin-400-normal.woff2',
+        ttf: 'fonts/ttf/homemade-apple-latin-400-normal.ttf',
+      },
+    ],
+  },
+  {
     id: 'hand-kalam',
     name: 'Kalam',
     shortName: 'Kalam',
@@ -345,7 +369,7 @@ export const FONTS: FontDefinition[] = [
 ];
 
 export const DEFAULT_FONT_ID = 'neurofont-reading';
-export const DEFAULT_HANDWRITING_FONT_ID = 'hand-caveat';
+export const DEFAULT_HANDWRITING_FONT_ID = 'hand-homemade';
 export const HANDWRITING_FONTS = FONTS.filter((font) => font.category === 'handwriting');
 export const READING_FONTS = FONTS.filter((font) => font.category !== 'handwriting');
 

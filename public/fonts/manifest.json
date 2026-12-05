@@ -1,10 +1,11 @@
 {
-  "generatedAt": "2026-12-05T15:28:16.090Z",
-  "license": "SIL OFL 1.1",
+  "generatedAt": "2026-12-05T17:15:10.247Z",
+  "license": "Mixed: SIL OFL 1.1 (10 faces) + Apache-2.0 (Homemade Apple)",
   "fonts": [
     {
       "id": "neurofont-reading",
       "package": "@fontsource/atkinson-hyperlegible",
+      "license": "SIL OFL 1.1",
       "weight": 400,
       "woff2": "fonts/woff2/atkinson-hyperlegible-latin-400-normal.woff2",
       "ttf": "fonts/ttf/atkinson-hyperlegible-latin-400-normal.ttf",
@@ -14,6 +15,7 @@
     {
       "id": "neurofont-reading",
       "package": "@fontsource/atkinson-hyperlegible",
+      "license": "SIL OFL 1.1",
       "weight": 700,
       "woff2": "fonts/woff2/atkinson-hyperlegible-latin-700-normal.woff2",
       "ttf": "fonts/ttf/atkinson-hyperlegible-latin-700-normal.ttf",
@@ -23,6 +25,7 @@
     {
       "id": "neurofont-literacy",
       "package": "@fontsource/andika",
+      "license": "SIL OFL 1.1",
       "weight": 400,
       "woff2": "fonts/woff2/andika-latin-400-normal.woff2",
       "ttf": "fonts/ttf/andika-latin-400-normal.ttf",
@@ -32,6 +35,7 @@
     {
       "id": "neurofont-literacy",
       "package": "@fontsource/andika",
+      "license": "SIL OFL 1.1",
       "weight": 700,
       "woff2": "fonts/woff2/andika-latin-700-normal.woff2",
       "ttf": "fonts/ttf/andika-latin-700-normal.ttf",
@@ -41,6 +45,7 @@
     {
       "id": "neurofont-flow",
       "package": "@fontsource/lexend",
+      "license": "SIL OFL 1.1",
       "weight": 400,
       "woff2": "fonts/woff2/lexend-latin-400-normal.woff2",
       "ttf": "fonts/ttf/lexend-latin-400-normal.ttf",
@@ -50,6 +55,7 @@
     {
       "id": "neurofont-flow",
       "package": "@fontsource/lexend",
+      "license": "SIL OFL 1.1",
       "weight": 600,
       "woff2": "fonts/woff2/lexend-latin-600-normal.woff2",
       "ttf": "fonts/ttf/lexend-latin-600-normal.ttf",
@@ -59,6 +65,7 @@
     {
       "id": "neurofont-flow",
       "package": "@fontsource/lexend",
+      "license": "SIL OFL 1.1",
       "weight": 700,
       "woff2": "fonts/woff2/lexend-latin-700-normal.woff2",
       "ttf": "fonts/ttf/lexend-latin-700-normal.ttf",
@@ -68,6 +75,7 @@
     {
       "id": "baseline-sans",
       "package": "@fontsource/inter",
+      "license": "SIL OFL 1.1",
       "weight": 400,
       "woff2": "fonts/woff2/inter-latin-400-normal.woff2",
       "ttf": "fonts/ttf/inter-latin-400-normal.ttf",
@@ -77,6 +85,7 @@
     {
       "id": "baseline-sans",
       "package": "@fontsource/inter",
+      "license": "SIL OFL 1.1",
       "weight": 700,
       "woff2": "fonts/woff2/inter-latin-700-normal.woff2",
       "ttf": "fonts/ttf/inter-latin-700-normal.ttf",
@@ -86,6 +95,7 @@
     {
       "id": "neurofont-hindi",
       "package": "@fontsource/noto-sans-devanagari",
+      "license": "SIL OFL 1.1",
       "weight": 400,
       "woff2": "fonts/woff2/noto-sans-devanagari-devanagari-400-normal.woff2",
       "ttf": "fonts/ttf/noto-sans-devanagari-devanagari-400-normal.ttf",
@@ -95,6 +105,7 @@
     {
       "id": "neurofont-hindi",
       "package": "@fontsource/noto-sans-devanagari",
+      "license": "SIL OFL 1.1",
       "weight": 600,
       "woff2": "fonts/woff2/noto-sans-devanagari-devanagari-600-normal.woff2",
       "ttf": "fonts/ttf/noto-sans-devanagari-devanagari-600-normal.ttf",
@@ -102,8 +113,19 @@
       "sha256": "fcfcaacda204a9fc447b54adfef68815558c34ddf2975dd82662870a20df07dc"
     },
     {
+      "id": "hand-homemade",
+      "package": "@fontsource/homemade-apple",
+      "license": "Apache-2.0",
+      "weight": 400,
+      "woff2": "fonts/woff2/homemade-apple-latin-400-normal.woff2",
+      "ttf": "fonts/ttf/homemade-apple-latin-400-normal.ttf",
+      "bytes": 48344,
+      "sha256": "bbaa96c741caa479d4647fc567f64e5ddc71eec58ee9849cb9e8a14bee65bc30"
+    },
+    {
       "id": "hand-caveat",
       "package": "@fontsource/caveat",
+      "license": "SIL OFL 1.1",
       "weight": 400,
       "woff2": "fonts/woff2/caveat-latin-400-normal.woff2",
       "ttf": "fonts/ttf/caveat-latin-400-normal.ttf",
@@ -113,6 +135,7 @@
     {
       "id": "hand-caveat",
       "package": "@fontsource/caveat",
+      "license": "SIL OFL 1.1",
       "weight": 700,
       "woff2": "fonts/woff2/caveat-latin-700-normal.woff2",
       "ttf": "fonts/ttf/caveat-latin-700-normal.ttf",
@@ -122,6 +145,7 @@
     {
       "id": "hand-patrick",
       "package": "@fontsource/patrick-hand",
+      "license": "SIL OFL 1.1",
       "weight": 400,
       "woff2": "fonts/woff2/patrick-hand-latin-400-normal.woff2",
       "ttf": "fonts/ttf/patrick-hand-latin-400-normal.ttf",
@@ -131,6 +155,7 @@
     {
       "id": "hand-shadows",
       "package": "@fontsource/shadows-into-light",
+      "license": "SIL OFL 1.1",
       "weight": 400,
       "woff2": "fonts/woff2/shadows-into-light-latin-400-normal.woff2",
       "ttf": "fonts/ttf/shadows-into-light-latin-400-normal.ttf",
@@ -140,6 +165,7 @@
     {
       "id": "hand-indie",
       "package": "@fontsource/indie-flower",
+      "license": "SIL OFL 1.1",
       "weight": 400,
       "woff2": "fonts/woff2/indie-flower-latin-400-normal.woff2",
       "ttf": "fonts/ttf/indie-flower-latin-400-normal.ttf",
@@ -149,6 +175,7 @@
     {
       "id": "hand-kalam",
       "package": "@fontsource/kalam",
+      "license": "SIL OFL 1.1",
       "weight": 400,
       "woff2": "fonts/woff2/kalam-latin-400-normal.woff2",
       "ttf": "fonts/ttf/kalam-latin-400-normal.ttf",
@@ -158,6 +185,7 @@
     {
       "id": "hand-kalam",
       "package": "@fontsource/kalam",
+      "license": "SIL OFL 1.1",
       "weight": 400,
       "woff2": "fonts/woff2/kalam-devanagari-400-normal.woff2",
       "ttf": "fonts/ttf/kalam-devanagari-400-normal.ttf",
@@ -167,6 +195,7 @@
     {
       "id": "hand-kalam",
       "package": "@fontsource/kalam",
+      "license": "SIL OFL 1.1",
       "weight": 700,
       "woff2": "fonts/woff2/kalam-latin-700-normal.woff2",
       "ttf": "fonts/ttf/kalam-latin-700-normal.ttf",
@@ -176,6 +205,7 @@
     {
       "id": "hand-kalam",
       "package": "@fontsource/kalam",
+      "license": "SIL OFL 1.1",
       "weight": 700,
       "woff2": "fonts/woff2/kalam-devanagari-700-normal.woff2",
       "ttf": "fonts/ttf/kalam-devanagari-700-normal.ttf",

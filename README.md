@@ -25,7 +25,7 @@ Paste the answer once, pick a hand, export a PDF. Then make the text easier to r
 ![Version](https://img.shields.io/badge/version-2.0.0-D97706?style=for-the-badge)
 ![Tests](https://img.shields.io/badge/tests-141%20passing-166534?style=for-the-badge)
 ![Coverage](https://img.shields.io/badge/coverage-95.6%25%20lines-166534?style=for-the-badge)
-![Fonts](https://img.shields.io/badge/fonts-10%20%7C%20SIL%20OFL%201.1-57534E?style=for-the-badge)
+![Fonts](https://img.shields.io/badge/fonts-11%20%7C%20OFL%20%2B%20Apache-57534E?style=for-the-badge)
 ![Node](https://img.shields.io/badge/node-%E2%89%A520.19-339933?style=for-the-badge&logo=node.js&logoColor=white)
 ![Homework mode](https://img.shields.io/badge/homework%20mode-for%20the%20brilliantly%20lazy-D97706?style=for-the-badge)
 
@@ -72,7 +72,7 @@ Paste the answer once, pick a hand, export a PDF. Then make the text easier to r
 </tr>
 <tr>
 <td><sub><b>Analyzer</b> — named formulas, live contrast, sentence fixes.</sub></td>
-<td><sub><b>Gallery</b> — 10 open faces, WOFF2 + TTF, licences included.</sub></td>
+<td><sub><b>Gallery</b> — 11 open faces, WOFF2 + TTF, licences included.</sub></td>
 </tr>
 </table>
 
@@ -82,7 +82,7 @@ Paste the answer once, pick a hand, export a PDF. Then make the text easier to r
 
 <div align="center">
 
-<img src="assets/handwriting-sample.jpg" width="470" alt="A real A4 export: blue Caveat handwriting on cream ruled paper with a red margin and date">
+<img src="assets/handwriting-sample.jpg" width="470" alt="A real A4 export: deep blue Homemade Apple cursive on grey scanned ruled paper with a pink margin">
 
 <br>
 <sub>A real export from the studio: 128 words, 15 lines, one A4 page, 250 KB PDF. No screenshots of fake data.</sub>
@@ -94,7 +94,7 @@ Paste the answer once, pick a hand, export a PDF. Then make the text easier to r
 Three steps. No signup. No hand cramp.
 
 1. **Paste the answer** into the studio.
-2. **Pick a hand, ink and paper** — Caveat if you want plausible chaos, Patrick Hand if the teacher must actually read it.
+2. **Pick a hand, ink and paper** — Homemade Apple for the classic Type-To-Write look, Patrick Hand if the teacher must actually read it.
 3. **Set the date and download the PDF.** Multi-page works; the page is A4 or US Letter.
 
 Then, if the answer is also hard to read, switch to the reading lab and fix the sentences. Yes, we thought of that too.
@@ -111,7 +111,7 @@ The prototype worked, but it was a vendored third-party app with no tests, no li
 
 This rebuild keeps the useful, concrete product and does the unglamorous part:
 
-- **Handwriting, done properly.** Five open hands, custom font upload, real pagination, A4/Letter geometry, scanned lighting, PNG + multi-page PDF.
+- **Handwriting, done properly.** Six open hands (the original Homemade Apple included), custom font upload, real pagination, A4/Letter geometry, scanned lighting, PNG + multi-page PDF.
 - **Reading, measured honestly.** Six named formulas, contrast maths, ten setup checks, profiles, and an English-only guard for Hindi.
 - **No invented claims.** No reading-speed result, no “dyslexia font” label, no English score for Devanagari text.
 
@@ -138,7 +138,7 @@ The design is intentionally **flat**: no glassmorphism, no blurred cards, no gra
 
 ### ✍️ Handwriting studio
 
-- **Five open hands** — Caveat, Patrick Hand, Shadows Into Light, Indie Flower, Kalam (Hindi + Latin), all SIL OFL 1.1
+- **Six open hands** — Homemade Apple (Apache-2.0), Caveat, Patrick Hand, Shadows Into Light, Indie Flower, Kalam (Hindi + Latin); the rest SIL OFL 1.1
 - **Upload your own** TTF/OTF/WOFF/WOFF2 (8 MB cap, browser-parsed, session-only, never uploaded)
 - **Paper controls** — ruled lines, red margin, editable date, cream/ivory/white, scanned lighting with deterministic grain and vignette
 - **Layout controls** — 20–46 px writing, 1.4–2.4 line spacing, 0–60 px top offset, 0–10 px word spacing
@@ -177,7 +177,7 @@ flowchart LR
   subgraph Core["src/core — pure TypeScript"]
     HW[handwriting<br/>wrap · paginate · geometry]
     RD[readability<br/>6 formulas]
-    TY[typography<br/>10-face registry · presets]
+    TY[typography<br/>11-face registry · presets]
     A11[accessibility<br/>10 checks]
     CT[contrast<br/>WCAG maths]
     PR[profiles<br/>Zod · localStorage]
@@ -226,7 +226,7 @@ flowchart LR
 | API                | Express 5, express-rate-limit, Swagger UI                          |
 | Tests              | Vitest 5, Testing Library, SuperTest                               |
 | Quality            | ESLint 9, Prettier 3, strict TS, pre-commit                        |
-| Fonts              | 10 faces, SIL OFL 1.1, WOFF2 + TTF                                 |
+| Fonts              | 11 faces — 10 OFL + Apache-2.0, WOFF2 + TTF                        |
 | Deploy             | Surge (web), GitHub Pages mirror, Docker (web + API)               |
 
 ## 🚀 Quick start
@@ -395,7 +395,7 @@ Issues and PRs are welcome. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) first; the
 ## 📄 License
 
 - **Code:** [MIT](LICENSE)
-- **Bundled fonts:** SIL OFL 1.1 — texts in [`public/fonts/licenses/`](public/fonts/licenses)
+- **Bundled fonts:** 10 SIL OFL 1.1 + Homemade Apple Apache-2.0 — texts in [`public/fonts/licenses/`](public/fonts/licenses)
 - **Archived Type-To-Write app:** LGPL-2.1, retained in `legacy/type-to-write/` with its own licence
 - **Archived report, poster, deck and notebooks:** original authors
 
@@ -404,7 +404,7 @@ Issues and PRs are welcome. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) first; the
 - **Original NAAC project:** Avdhesh, Tejwant and Vansh · mentor Dr. Parneeta Dhaliwal (Manav Rachna University). The 2024 archive is preserved under `legacy/`.
 - **Starting point:** [Type-To-Write](https://github.com/karanshah0206/Type-To-Write) by Karan Shah.
 - **Design intelligence:** [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) — Swiss Modernism 2.0 / book brown + page amber direction, adapted for AA.
-- **Typefaces:** Braille Institute (Atkinson Hyperlegible), SIL International (Andika), Bonnie Shaver-Troup / Lexend Project, Rasmus Andersson (Inter), Google Noto, Impallari Type (Caveat), Patrick Wagesreiter (Patrick Hand), Kimberly Geswein (Shadows Into Light, Indie Flower), Indian Type Foundry (Kalam), Christian Thalmann (Cormorant Garamond). All SIL OFL 1.1.
+- **Typefaces:** Braille Institute (Atkinson Hyperlegible), SIL International (Andika), Bonnie Shaver-Troup / Lexend Project, Rasmus Andersson (Inter), Google Noto, Google Fonts (Homemade Apple, Apache-2.0), Impallari Type (Caveat), Patrick Wagesreiter (Patrick Hand), Kimberly Geswein (Shadows Into Light, Indie Flower), Indian Type Foundry (Kalam), Christian Thalmann (Cormorant Garamond). All open: ten SIL OFL 1.1, Homemade Apple Apache-2.0.
 - **Libraries:** React, Vite, Tailwind CSS, React Router, Zod, Express, jsPDF, lucide-react, Vitest, Testing Library, SuperTest.
 - **Readability formulas:** Flesch, Flesch–Kincaid, Gunning, McLaughlin (SMOG), Coleman–Liau, Senter & Smith (ARI).
 
