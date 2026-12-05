@@ -25,7 +25,7 @@ The React interface, the reading presets, the handwriting export, and the downlo
 | Layer          | What runs                                                                                          |
 | -------------- | -------------------------------------------------------------------------------------------------- |
 | Token contrast | `tests/core/tokens.test.ts` parses the real CSS variables                                          |
-| Core logic     | 138 Vitest tests across readability, contrast, profiles, audit, handwriting layout and preferences |
+| Core logic     | 141 Vitest tests across readability, contrast, profiles, audit, handwriting layout and preferences |
 | API            | SuperTest covers validation, rate limits, CRUD, headers and malformed JSON                         |
 | UI             | Testing Library covers navigation, the accessibility panel and hero mode switch                    |
 | Manual         | Keyboard-only pass, browser zoom at 200%, light/dark/high-contrast themes, reduced motion          |

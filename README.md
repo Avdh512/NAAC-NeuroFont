@@ -1,39 +1,40 @@
 <div align="center">
 
-<img src="assets/banner.svg" width="860" alt="NeuroFont — type it, hand it in">
+<img src="assets/banner.svg" width="100%" alt="NeuroFont — type it, hand it in">
 
 <h1>NeuroFont</h1>
 
 <p><em>Type it. Hand it in. Then make it readable.</em><br>
-Turn typed notes into a handwritten page on ruled paper — then tune the type until reading feels easier.</p>
+A handwriting converter and readability lab — flat, local-first, and honest about what it measures.</p>
 
 <a href="https://avdh512.github.io/NAAC-NeuroFont/">
-  <img src="https://img.shields.io/badge/%E2%96%B6%20OPEN%20THE%20APP-GitHub%20Pages-0D6E5C?style=for-the-badge&logo=github&logoColor=white" height="38" alt="Open the app">
+  <img src="https://img.shields.io/badge/%E2%96%B6%20OPEN%20THE%20APP-FFFBEB?style=for-the-badge&logo=github&labelColor=92400E&color=D97706" height="38" alt="Open the app">
 </a>
 <a href="https://github.com/Avdh512/NAAC-NeuroFont">
   <img src="https://img.shields.io/badge/SOURCE-GitHub-181717?style=for-the-badge&logo=github&logoColor=white" height="38" alt="Source">
 </a>
 <a href="docs/accessibility.md">
-  <img src="https://img.shields.io/badge/ACCESSIBILITY-STATEMENT-8A5CF6?style=for-the-badge&logo=accessible-icon&logoColor=white" height="38" alt="Accessibility statement">
+  <img src="https://img.shields.io/badge/ACCESSIBILITY-STATEMENT-166534?style=for-the-badge&logo=accessible-icon&logoColor=white" height="38" alt="Accessibility statement">
 </a>
 
 <br><br>
 
 ![CI](https://img.shields.io/github/actions/workflow/status/Avdh512/NAAC-NeuroFont/ci.yml?branch=main&style=for-the-badge&label=CI)
-![License](https://img.shields.io/badge/license-MIT-2ea44f?style=for-the-badge)
-![Version](https://img.shields.io/badge/version-2.0.0-0D6E5C?style=for-the-badge)
-![Tests](https://img.shields.io/badge/tests-138%20passing-2ea44f?style=for-the-badge)
-![Coverage](https://img.shields.io/badge/coverage-95.6%25%20lines-2ea44f?style=for-the-badge)
-![Fonts](https://img.shields.io/badge/fonts-10%20%7C%20SIL%20OFL%201.1-9A490C?style=for-the-badge)
+![License](https://img.shields.io/badge/license-MIT-92400E?style=for-the-badge)
+![Version](https://img.shields.io/badge/version-2.0.0-D97706?style=for-the-badge)
+![Tests](https://img.shields.io/badge/tests-141%20passing-166534?style=for-the-badge)
+![Coverage](https://img.shields.io/badge/coverage-95.6%25%20lines-166534?style=for-the-badge)
+![Fonts](https://img.shields.io/badge/fonts-10%20%7C%20SIL%20OFL%201.1-57534E?style=for-the-badge)
 ![Node](https://img.shields.io/badge/node-%E2%89%A520.19-339933?style=for-the-badge&logo=node.js&logoColor=white)
 
 <br>
 
+<a href="#-the-app"><b>Screenshots</b></a> &nbsp;·&nbsp;
+<a href="#-design-system"><b>Design system</b></a> &nbsp;·&nbsp;
 <a href="#-quick-start"><b>Quick start</b></a> &nbsp;·&nbsp;
 <a href="#-api"><b>API</b></a> &nbsp;·&nbsp;
 <a href="#-architecture"><b>Architecture</b></a> &nbsp;·&nbsp;
-<a href="#-accessibility"><b>Accessibility</b></a> &nbsp;·&nbsp;
-<a href="docs/"><b>Docs</b></a>
+<a href="#-accessibility"><b>Accessibility</b></a>
 
 </div>
 
@@ -47,86 +48,109 @@ Turn typed notes into a handwritten page on ruled paper — then tune the type u
 
 ---
 
-## ✍️ What it is
-
-NeuroFont has two halves that share one tested TypeScript core:
-
-|              | **Handwriting studio**                                                                                            | **Reading lab**                                                                               |
-| ------------ | ----------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
-| **What**     | Typed text → a handwritten page on ruled paper                                                                    | The same text, tested for readability and recast in legible type                              |
-| **Controls** | 5 open hands, custom font, ink, paper, rules, margin, date, size, leading, offset, word spacing, scanned lighting | 5 reading faces, size, line height, tracking, word spacing, measure, colour schemes, profiles |
-| **Output**   | **PNG** (current page) + **multi-page PDF** (A4/US Letter)                                                        | Readability score, sentence fixes, contrast check, 10-point audit, portable CSS/JSON          |
-| **Why**      | The original 2024 project                                                                                         | The accessibility thread that came out of it                                                  |
-
-Everything runs in the browser. There is no account, no analytics, and no upload. The optional API is for integrations and parity checks, not for storing your text.
-
-## 🖼️ Real output, not a mockup
+## 🖼️ The app
 
 <div align="center">
 
-<img src="assets/handwriting-sample.jpg" width="540" alt="A real A4 export: 15 lines of blue Caveat handwriting on cream ruled paper, with a red margin line, date and scanned lighting">
+<table>
+<tr>
+<td width="50%"><img src="assets/screenshots/home.png" alt="NeuroFont landing page: paper background, Cormorant headline, handwriting specimen on ruled paper"></td>
+<td width="50%"><img src="assets/screenshots/studio.png" alt="Handwriting studio: text editor, ink and hand controls, live A4 page preview"></td>
+</tr>
+<tr>
+<td><sub><b>Landing</b> — the two halves of the project, one specimen.</sub></td>
+<td><sub><b>Studio</b> — type, choose a hand, export PNG or multi-page PDF.</sub></td>
+</tr>
+</table>
 
-<br>
-<sub>A real export from the studio: 128 words, 15 lines, one A4 page, PDF 250 KB. No screenshots, no mockup.</sub>
+<table>
+<tr>
+<td width="50%"><img src="assets/screenshots/analyzer.png" alt="Readability analyzer with a 74/100 reading-ease ring and metric grid"></td>
+<td width="50%"><img src="assets/screenshots/gallery.png" alt="Font gallery with handwriting and reading faces"></td>
+</tr>
+<tr>
+<td><sub><b>Analyzer</b> — named formulas, live contrast, sentence fixes.</sub></td>
+<td><sub><b>Gallery</b> — 10 open faces, WOFF2 + TTF, licences included.</sub></td>
+</tr>
+</table>
 
 </div>
 
-## 💡 Why this exists
+### Real output, not a mockup
 
-The 2024 NAAC project asked why making a personal, readable typeface is still so tedious. The report proposed an OCR + CNN/LSTM pipeline for turning handwriting into a font. The working prototype went the other way: it turned typed homework into a handwritten-looking image.
+<div align="center">
+
+<img src="assets/handwriting-sample.jpg" width="470" alt="A real A4 export: blue Caveat handwriting on cream ruled paper with a red margin and date">
+
+<br>
+<sub>A real export from the studio: 128 words, 15 lines, one A4 page, 250 KB PDF. No screenshots of fake data.</sub>
+
+</div>
+
+## ✍️ Why this exists
+
+The 2024 NAAC project asked why making a personal, readable typeface is still so tedious. The report proposed an OCR + CNN/LSTM pipeline that learns a hand and turns it into a font. The working prototype went the other way: typed homework became a handwriting-styled image.
 
 The prototype worked, but it was a vendored third-party app with no tests, no licence boundary, no mobile layout, no accessibility, and two unlicensed fonts. The report's accessibility idea was never implemented.
 
-This rebuild does both things properly:
+This rebuild keeps the useful, concrete product and does the unglamorous part:
 
-- **It keeps the useful, concrete product** — the homework converter — and rebuilds it with open fonts, real pagination, a custom-font upload, and multi-page PDF export.
-- **It adds the accessibility layer the report talked about** — readable presets, six named readability formulas, contrast maths, profiles, and a checker that explains every fix.
-- **It refuses fake claims** — no reading-speed result, no “dyslexia font” label, no English score for Hindi text.
+- **Handwriting, done properly.** Five open hands, custom font upload, real pagination, A4/Letter geometry, scanned lighting, PNG + multi-page PDF.
+- **Reading, measured honestly.** Six named formulas, contrast maths, ten setup checks, profiles, and an English-only guard for Hindi.
+- **No invented claims.** No reading-speed result, no “dyslexia font” label, no English score for Devanagari text.
 
-**Who it helps:** students who want a neat handwritten page, readers who need larger or better-spaced type, teachers and designers checking contrast and line length, and anyone who wants to understand why a page feels hard.
+**Who it helps:** students who need a neat handwritten page, readers who need larger or better-spaced type, teachers and designers checking contrast and line length, and anyone curious why a page feels hard.
+
+## 🎨 Design system
+
+The interface is built from a **generated design system**, not an ad-hoc set of colours.
+
+|                  |                                                                                                                           |
+| ---------------- | ------------------------------------------------------------------------------------------------------------------------- |
+| **Source**       | [`ui-ux-pro-max`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) — Swiss Modernism 2.0, book brown + page amber |
+| **Master file**  | [`design-system/neurofont/MASTER.md`](design-system/neurofont/MASTER.md)                                                  |
+| **Signature**    | Warm paper, hairline grid, flat panels, a serif display voice, amber as highlighter rather than decoration                |
+| **Display type** | Cormorant Garamond — large, editorial, only for headings                                                                  |
+| **Body type**    | Atkinson Hyperlegible — deliberately kept over the generic serif recommendation because the product is about readable UI  |
+| **Palette**      | `#FFFBEB` paper · `#1C1917` ink · `#92400E` brand · `#D97706` marker                                                      |
+| **Motion**       | 150–340 ms, subtle, disabled by `prefers-reduced-motion` and the in-app toggle                                            |
+| **Contrast**     | Every token pair is parsed from the real CSS in `tests/core/tokens.test.ts` and must pass WCAG AA                         |
+
+The design is intentionally **flat**: no glassmorphism, no blurred cards, no gradient soup. The handwriting paper preview is the only place with a soft light effect, because that effect is the product.
 
 ## ✨ Features
 
 ### ✍️ Handwriting studio
 
 - **Five open hands** — Caveat, Patrick Hand, Shadows Into Light, Indie Flower, Kalam (Hindi + Latin), all SIL OFL 1.1
-- **Upload your own** TTF/OTF/WOFF/WOFF2 (8 MB cap, parsed by the browser, session-only, never uploaded)
+- **Upload your own** TTF/OTF/WOFF/WOFF2 (8 MB cap, browser-parsed, session-only, never uploaded)
 - **Paper controls** — ruled lines, red margin, editable date, cream/ivory/white, scanned lighting with deterministic grain and vignette
 - **Layout controls** — 20–46 px writing, 1.4–2.4 line spacing, 0–60 px top offset, 0–10 px word spacing
 - **A4 or US Letter**, automatic wrapping and pagination
-- **PNG** of the current page, **PDF** of every page, **CSS** export of the preset
+- **PNG** of the current page, **PDF** of every page, **CSS** export
 - **Maths/science symbol palette** that inserts at the caret
 - **Live canvas preview** with page navigation and a labelled text alternative
 
 ### 📖 Reading lab
 
-- NeuroFont Reading vs a familiar baseline, same measure and spacing
-- Adjustable size, line height, letter spacing, word spacing, measure, weight, ink and paper
-- Six colour schemes including night reading
-- Portable CSS export + JSON profiles
+- NeuroFont Reading vs a familiar baseline at the same measure
+- Size, line height, letter spacing, word spacing, measure, weight, ink and paper
+- Six colour schemes, portable CSS, JSON profiles
+- Ten-item accessibility audit with fixes and WCAG criteria
 
 ### 🔬 Analysis
 
 - Flesch Reading Ease, Flesch–Kincaid, Gunning Fog, SMOG, Coleman–Liau, ARI
 - Surface statistics, longest sentences, hard-word ratio, reading time
-- Plain-language suggestions with the exact edit
-- **English-only guard**: Devanagari gets surface stats, not a misleading score
-
-### ♿ Accessibility
-
-- WCAG 2.2 AA contrast maths and a suggested compliant ink
-- Ten reading-setup checks with fixes and the matching WCAG criterion
-- Computed-style page audit for contrast, line height and estimated line length
-- Light, dark and pure-black high-contrast themes
-- Global interface text scaling, reduced-motion support, skip link, visible focus rings
-- Keyboard-first controls and native semantics
+- Suggestions that name the edit, not just the problem
+- **No fake precision**: Devanagari is reported as surface stats, not scored with English formulas
 
 ### ⚙️ Engineering
 
-- 138 Vitest tests · 95.6% line coverage on core + API
+- 141 Vitest tests · 95.6% line coverage on core + API
 - Strict TypeScript, ESLint 9, Prettier, pre-commit hooks
-- Express 5 REST API with Zod validation, rate limits, security headers, OpenAPI 3.1 and Swagger UI
-- Manifest V3 browser extension with per-site toggle and spacing sliders
+- Express 5 API with Zod, rate limits, security headers, OpenAPI 3.1 + Swagger UI
+- Manifest V3 extension with a per-site toggle and spacing sliders
 - Docker + Compose, GitHub Actions CI, GitHub Pages workflow
 - Font pack with WOFF2, TTF, SHA-256 manifest and licence texts
 
@@ -158,9 +182,10 @@ flowchart LR
   CV --> PDF
   RES -.reads TTF.-> TY
 
-  style Core fill:#e8f7f2,stroke:#0d6e5c,color:#171a21
-  style UI fill:#fdf2e4,stroke:#9a490c,color:#171a21
-  style API fill:#eef2ff,stroke:#4f46e5,color:#171a21
+  style Core fill:#FFFBEB,stroke:#92400E,color:#1C1917
+  style UI fill:#F5EEDE,stroke:#D97706,color:#1C1917
+  style API fill:#FDF2E4,stroke:#D97706,color:#1C1917
+  style CV fill:#FFFBEB,stroke:#57534E,color:#1C1917
 ```
 
 | Subsystem             | Code                                                       | Tests                                        |
@@ -175,17 +200,18 @@ flowchart LR
 
 ## 🧰 Tech stack
 
-| Layer              | Choice                                           |
-| ------------------ | ------------------------------------------------ |
-| UI                 | React 19, Vite 8, TypeScript 5.9, Tailwind CSS 3 |
-| Routing            | React Router 7 (`HashRouter` for GitHub Pages)   |
-| Validation         | Zod 4 (shared by UI, import/export and API)      |
-| Handwriting render | Canvas 2D; jsPDF 4 loaded lazily                 |
-| API                | Express 5, express-rate-limit, Swagger UI        |
-| Tests              | Vitest 5, Testing Library, SuperTest             |
-| Quality            | ESLint 9, Prettier 3, strict TS, pre-commit      |
-| Fonts              | 10 faces, SIL OFL 1.1, WOFF2 + TTF               |
-| Deploy             | GitHub Pages (web), Docker (web + API)           |
+| Layer              | Choice                                                             |
+| ------------------ | ------------------------------------------------------------------ |
+| UI                 | React 19, Vite 8, TypeScript 5.9, Tailwind CSS 3                   |
+| Design             | Cormorant Garamond + Atkinson Hyperlegible, paper/ink/amber tokens |
+| Routing            | React Router 7 (`HashRouter` for GitHub Pages)                     |
+| Validation         | Zod 4 (shared by UI, import/export and API)                        |
+| Handwriting render | Canvas 2D; jsPDF 4 loaded lazily                                   |
+| API                | Express 5, express-rate-limit, Swagger UI                          |
+| Tests              | Vitest 5, Testing Library, SuperTest                               |
+| Quality            | ESLint 9, Prettier 3, strict TS, pre-commit                        |
+| Fonts              | 10 faces, SIL OFL 1.1, WOFF2 + TTF                                 |
+| Deploy             | GitHub Pages (web), Docker (web + API)                             |
 
 ## 🚀 Quick start
 
@@ -203,13 +229,13 @@ Optional API (Swagger at <http://localhost:8787/docs>):
 npm run api
 ```
 
-Run both together:
+Run both:
 
 ```bash
 npm run dev:full
 ```
 
-### Docker — one command, web + API on one origin
+### Docker — web + API on one origin
 
 ```bash
 docker compose up --build
@@ -253,7 +279,7 @@ curl -s http://localhost:8787/api/analyze \
 | `GET` / `POST`           | `/api/profiles`     | list / create demo profiles          |
 | `GET` / `PUT` / `DELETE` | `/api/profiles/:id` | read / update / delete               |
 
-Validation, the 20,000-character limit, 60 req/min rate limit and error schema are documented in [`docs/api.md`](docs/api.md). Profiles are stored in the browser by design; the API store is an in-memory demo capped at 50 profiles.
+Validation, the 20,000-character limit, 60 req/min rate limit and error schema are documented in [`docs/api.md`](docs/api.md). Personal profiles live in the browser; the API store is an in-memory demo capped at 50 profiles.
 
 ## 📁 Project structure
 
@@ -265,21 +291,20 @@ NAAC-NeuroFont/
 │   ├── components/    # design-system primitives + shared UI
 │   ├── pages/         # Write, Reading, Analyzer, Gallery, Settings, Docs, About
 │   ├── context/       # preferences, reading preset, profiles, toasts
-│   └── styles/        # tokens (AA-tested), base CSS, font imports
+│   └── styles/        # paper/ink/amber tokens (AA-tested), base CSS, fonts
 ├── api/               # Express app, OpenAPI, demo store
 ├── extension/         # Manifest V3 extension
 ├── research/          # fontTools metrics, charts, study protocol
 ├── tests/             # core, API and UI tests
 ├── docs/              # architecture, API, accessibility, engine, research, deploy, legacy
 ├── public/fonts/      # WOFF2, TTF, licences, SHA-256 manifest
-├── assets/            # banner, logo, real export sample
+├── assets/            # banner, screenshots, real export sample
+├── design-system/     # ui-ux-pro-max master + tokens
 ├── legacy/            # 2024 archive (excluded from the build)
 └── AUDIT.md           # the honest before/after
 ```
 
 ## ♿ Accessibility
-
-The short version:
 
 - Semantic colour tokens pass WCAG 2.2 AA in light, dark and high-contrast themes; a **unit test parses the real CSS** and fails the build below 4.5:1.
 - Keyboard path, skip link, focus-to-main on route change, visible 3 px focus rings.
@@ -287,16 +312,17 @@ The short version:
 - `prefers-reduced-motion` and an in-app motion toggle.
 - Canvas preview has a labelled text alternative; the source text stays in a labelled textarea.
 - Hindi is marked `lang="hi"` and never scored with English formulas.
-- Known limits: no automated axe run in CI, no screen-reader matrix, PDF text is rasterised. [Full statement →](docs/accessibility.md)
+- Lighthouse on the production build: **100 accessibility · 100 best practices · 100 SEO**.
+- Known limits: no axe-core in CI yet, no screen-reader matrix, PDF text is rasterised. [Full statement →](docs/accessibility.md)
 
 ## 🔬 Research
 
 Typeface metrics are generated with fontTools from the exact TTFs the app offers for download.
 
 <div align="center">
-  <img src="research/out/chars-per-line.svg" width="700" alt="Bar chart of characters per line for sixteen Latin font variants at 19px in a 620px column">
+  <img src="research/out/chars-per-line.svg" width="720" alt="Bar chart of characters per line for sixteen Latin font variants at 19px in a 620px column">
   <br>
-  <img src="research/out/x-height.svg" width="700" alt="Bar chart of x-height as a share of the em for the same fonts">
+  <img src="research/out/x-height.svg" width="720" alt="Bar chart of x-height as a share of the em for the same fonts">
 </div>
 
 > **These are design measurements, not reading-speed results.** A wider face fits fewer characters; a larger x-height makes lowercase letters look bigger. Neither proves comprehension or preference.
@@ -305,7 +331,7 @@ A full human study — counterbalanced passages, comprehension scoring, pre-regi
 
 ## 🧩 Browser extension
 
-`extension/` is a Manifest V3 per-site reading preset: Atkinson Hyperlegible, Verdana, system UI or Georgia; size 14–28 px; line height 1.2–2.4; letter spacing 0–0.12 em. Typography only — it never reads page content or makes a request.
+`extension/` is a Manifest V3 per-site reading preset: bundled Atkinson Hyperlegible, Verdana, system UI or Georgia; size 14–28 px; line height 1.2–2.4; letter spacing 0–0.12 em. Typography only — it never reads page content or makes a request.
 
 ```text
 chrome://extensions → Developer mode → Load unpacked → select extension/
@@ -317,14 +343,24 @@ Not published to a store. See [`extension/README.md`](extension/README.md).
 
 - [x] Rebuild the handwriting converter with open fonts and multi-page PDF
 - [x] Readability engine, profiles, contrast checker, 10-point audit
+- [x] Paper-and-ink design system + AA token tests
 - [x] REST API, extension, CI, Docker, docs, tests
-- [ ] First GitHub Pages deployment _(workflow committed; pending merge)_
+- [x] GitHub Pages deploy workflow
 - [ ] axe-core/Pa11y gate in CI + a screen-reader test matrix
 - [ ] Selectable, vector-text PDF export
 - [ ] Persist custom fonts in IndexedDB (opt-in) instead of session-only
 - [ ] Hindi readability formula validated on Hindi text
 - [ ] Run the reading-speed/comprehension study
 - [ ] The 2024 report's inverse pipeline: handwriting → personal font (OCR + CNN/LSTM)
+
+## 📌 Honest limits
+
+- No human reading-speed study has been run.
+- The PDF is rasterised for exact visual output; its text is not selectable.
+- Custom handwriting fonts last for the session and are never stored.
+- The browser extension is unpacked-only and has no automated browser test.
+- The 2024 report PDF contains contact details from that year; see [`legacy/archive/README.md`](legacy/archive/README.md).
+- Docker files are included but were not exercised on the author's Windows machine (Docker is not installed there); CI verifies the web build and tests.
 
 ## 🤝 Contributing
 
@@ -339,9 +375,10 @@ Issues and PRs are welcome. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) first; the
 
 ## 🙏 Credits
 
-- **Original NAAC project:** Avdhesh, Tejwant and Vansh · mentor Dr. Parneeta Dhaliwal (Manav Rachna University). The 2024 report and archive are preserved under `legacy/`.
-- **Inspiration and starting point:** [Type-To-Write](https://github.com/karanshah0206/Type-To-Write) by Karan Shah — the vendored prototype that showed the idea was useful.
-- **Typefaces:** Braille Institute (Atkinson Hyperlegible), SIL International (Andika), Bonnie Shaver-Troup / Lexend Project, Rasmus Andersson (Inter), Google Noto, Impallari Type (Caveat), Patrick Wagesreiter (Patrick Hand), Kimberly Geswein (Shadows Into Light, Indie Flower), Indian Type Foundry (Kalam). All SIL OFL 1.1.
+- **Original NAAC project:** Avdhesh, Tejwant and Vansh · mentor Dr. Parneeta Dhaliwal (Manav Rachna University). The 2024 archive is preserved under `legacy/`.
+- **Starting point:** [Type-To-Write](https://github.com/karanshah0206/Type-To-Write) by Karan Shah.
+- **Design intelligence:** [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) — Swiss Modernism 2.0 / book brown + page amber direction, adapted for AA.
+- **Typefaces:** Braille Institute (Atkinson Hyperlegible), SIL International (Andika), Bonnie Shaver-Troup / Lexend Project, Rasmus Andersson (Inter), Google Noto, Impallari Type (Caveat), Patrick Wagesreiter (Patrick Hand), Kimberly Geswein (Shadows Into Light, Indie Flower), Indian Type Foundry (Kalam), Christian Thalmann (Cormorant Garamond). All SIL OFL 1.1.
 - **Libraries:** React, Vite, Tailwind CSS, React Router, Zod, Express, jsPDF, lucide-react, Vitest, Testing Library, SuperTest.
 - **Readability formulas:** Flesch, Flesch–Kincaid, Gunning, McLaughlin (SMOG), Coleman–Liau, Senter & Smith (ARI).
 
@@ -358,6 +395,6 @@ Issues and PRs are welcome. Read [`CONTRIBUTING.md`](CONTRIBUTING.md) first; the
 
 <sub>Type it. Hand it in. Then make it easier to read.</sub>
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:0D6E5C,100:9A490C&height=90&section=footer" width="100%" alt="footer">
+<img src="https://capsule-render.vercel.app/api?type=waving&color=0:92400E,100:D97706&height=90&section=footer" width="100%" alt="footer">
 
 </div>

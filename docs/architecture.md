@@ -46,7 +46,7 @@ flowchart TB
 
 ## Why the core is DOM-free
 
-The readability report, audit and preset normalisation must agree in three places: the browser, the API, and the extension. Keeping them as pure functions makes them cheap to test (138 tests, 95.6% line coverage) and means the UI never waits for a network round-trip just to show a score.
+The readability report, audit and preset normalisation must agree in three places: the browser, the API, and the extension. Keeping them as pure functions makes them cheap to test (141 tests, 95.6% line coverage) and means the UI never waits for a network round-trip just to show a score.
 
 `handwriting.ts` also stays pure: it accepts a `measure(text)` callback. Tests pass a fake 10-px-per-character measurer; the browser passes Canvas `measureText` after the webfont loads. Rendering is isolated in `handwriting-render.ts`.
 

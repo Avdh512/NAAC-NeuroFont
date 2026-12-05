@@ -23,8 +23,8 @@ A complete rebuild of the 2024 NAAC prototype. The original text-to-handwriting 
 - **REST API**: `/api/health`, `/api/fonts`, `/api/analyze`, `/api/profiles` CRUD, Zod validation, rate limiting, security headers, OpenAPI 3.1 and Swagger UI.
 - **Browser extension**: Manifest V3 per-site reading preset with size/line/letter-spacing controls.
 - **Research module**: fontTools metrics, CSV/JSON, two SVG charts, documented reading-study protocol (not run).
-- **Design system**: tokenised light/dark/high-contrast themes, global text scaling, reduced-motion support, skip link, visible focus, keyboard-first controls.
-- **Engineering**: 138 Vitest tests, 95.6% line coverage, ESLint 9, Prettier, TypeScript strict, pre-commit config, GitHub Actions CI, Dockerfile + Compose, issue/PR templates.
+- **Design system**: paper/ink/amber tokens generated with `ui-ux-pro-max` (Swiss Modernism 2.0 direction), Cormorant Garamond display + Atkinson Hyperlegible body, flat panels, hairline grid, marker highlights; light/dark/high-contrast themes, global text scaling, reduced-motion support, skip link, visible focus and keyboard-first controls. Master file in `design-system/neurofont/MASTER.md`.
+- **Engineering**: 141 Vitest tests, 95.6% line coverage, ESLint 9, Prettier, TypeScript strict, pre-commit config, GitHub Actions CI, Dockerfile + Compose, issue/PR templates.
 - **Docs**: README, AUDIT, architecture, API, accessibility statement, handwriting engine, research, deployment and legacy notes.
 
 ### Changed

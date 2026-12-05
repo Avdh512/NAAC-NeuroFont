@@ -142,19 +142,20 @@ The notebooks explore speech-to-text and text-to-handwriting with PIL, Matplotli
 
 ### Priority 3 — engineering
 
-| Item                                                                                            | Status                                                                            |
-| ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
-| Clean structure (`src`, `api`, `extension`, `docs`, `tests`, `assets`, `legacy`)                | **Done**                                                                          |
-| TypeScript strict + ESLint 9 + Prettier + pre-commit                                            | **Done**                                                                          |
-| 138 Vitest tests, 93.4% statement / 95.6% line / 83.7% branch coverage                          | **Done**                                                                          |
-| REST API with Zod validation, rate limits, OpenAPI, Swagger, security headers                   | **Done**                                                                          |
-| Dockerfile + Compose, one command                                                               | **Done**                                                                          |
-| GitHub Actions CI (format, lint, typecheck, extension check, coverage, build, research)         | **Done**                                                                          |
-| GitHub Pages deploy workflow                                                                    | **Done, not yet run**                                                             |
-| MIT + OFL boundaries, CONTRIBUTING, CoC, SECURITY, CHANGELOG, templates                         | **Done**                                                                          |
-| README, AUDIT, architecture, API, accessibility, handwriting, research, deployment, legacy docs | **Done**                                                                          |
-| Browser extension (MV3) with per-site toggle and spacing sliders                                | **Done, manual install only**                                                     |
-| Screenshots in README                                                                           | **Not added** — the README uses a real exported page and generated charts instead |
+| Item                                                                                            | Status                                                                |
+| ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------- |
+| Clean structure (`src`, `api`, `extension`, `docs`, `tests`, `assets`, `legacy`)                | **Done**                                                              |
+| TypeScript strict + ESLint 9 + Prettier + pre-commit                                            | **Done**                                                              |
+| 141 Vitest tests, 93.4% statement / 95.6% line / 83.7% branch coverage                          | **Done**                                                              |
+| REST API with Zod validation, rate limits, OpenAPI, Swagger, security headers                   | **Done**                                                              |
+| Dockerfile + Compose, one command                                                               | **Done**                                                              |
+| GitHub Actions CI (format, lint, typecheck, extension check, coverage, build, research)         | **Done**                                                              |
+| GitHub Pages deploy workflow                                                                    | **Done, not yet run**                                                 |
+| MIT + OFL boundaries, CONTRIBUTING, CoC, SECURITY, CHANGELOG, templates                         | **Done**                                                              |
+| README, AUDIT, architecture, API, accessibility, handwriting, research, deployment, legacy docs | **Done**                                                              |
+| Browser extension (MV3) with per-site toggle and spacing sliders                                | **Done, manual install only**                                         |
+| Design system from ui-ux-pro-max (paper/ink/amber, Swiss direction, AA tokens)                  | **Done**                                                              |
+| Screenshots in the README (home, studio, analyzer, gallery, mobile)                             | **Done** — real captures, plus the exported page and generated charts |
 
 ### Removed (explicitly)
 
@@ -180,7 +181,7 @@ The notebooks explore speech-to-text and text-to-handwriting with PIL, Matplotli
 
 - `npm run lint` — clean.
 - `npm run typecheck` — clean.
-- `npm run test` — 138 tests passing.
+- `npm run test` — 141 tests passing.
 - `npm run coverage` — 93.37% statements, 83.66% branches, 93.28% functions, 95.63% lines.
 - `npm run build` — succeeds; lazy routes and lazy jsPDF chunks.
 - `npm run check:extension` — manifest, icons, font and MV3 rules validated.
