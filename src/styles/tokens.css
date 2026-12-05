@@ -1,0 +1,58 @@
+/* Design tokens. Every text/background pair used for copy is checked for
+   WCAG 2.2 AA in tests/core/tokens.test.ts. */
+:root {
+  color-scheme: light;
+  --c-canvas: 250 248 243;
+  --c-surface: 255 255 255;
+  --c-surface-2: 244 241 234;
+  --c-ink: 23 26 33;
+  --c-muted: 84 90 104;
+  --c-line: 219 214 204;
+  --c-brand: 13 110 92;
+  --c-brand-ink: 255 255 255;
+  --c-accent: 154 73 12;
+  --c-danger: 176 32 46;
+  --c-warning: 138 90 0;
+  --c-success: 20 107 56;
+  --c-focus: 15 86 173;
+  --shadow-card: 0 1px 2px rgb(15 23 42 / 0.06), 0 8px 24px -12px rgb(15 23 42 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(15 23 42 / 0.08), 0 24px 48px -24px rgb(15 23 42 / 0.35);
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --c-canvas: 11 16 26;
+  --c-surface: 18 25 38;
+  --c-surface-2: 26 36 52;
+  --c-ink: 232 236 243;
+  --c-muted: 169 180 196;
+  --c-line: 48 60 79;
+  --c-brand: 111 227 200;
+  --c-brand-ink: 6 35 30;
+  --c-accent: 244 179 107;
+  --c-danger: 255 154 164;
+  --c-warning: 255 209 102;
+  --c-success: 127 227 165;
+  --c-focus: 143 194 255;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4), 0 12px 32px -16px rgb(0 0 0 / 0.7);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.5), 0 28px 56px -24px rgb(0 0 0 / 0.85);
+}
+
+[data-contrast='high'] {
+  color-scheme: dark;
+  --c-canvas: 0 0 0;
+  --c-surface: 0 0 0;
+  --c-surface-2: 17 17 17;
+  --c-ink: 255 255 255;
+  --c-muted: 242 242 242;
+  --c-line: 255 255 255;
+  --c-brand: 255 255 0;
+  --c-brand-ink: 0 0 0;
+  --c-accent: 0 255 255;
+  --c-danger: 255 128 128;
+  --c-warning: 255 255 0;
+  --c-success: 128 255 128;
+  --c-focus: 255 255 0;
+  --shadow-card: none;
+  --shadow-lift: none;
+}
