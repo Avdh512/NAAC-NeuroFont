@@ -26,6 +26,7 @@
     "fonts": "node scripts/export-fonts.mjs",
     "icons": "node scripts/make-icons.mjs",
     "check:extension": "node scripts/check-extension.mjs",
+    "deploy:surge": "npm run build && node scripts/prepare-surge.mjs && npx surge dist neurofont.surge.sh",
     "research": "python research/measure_fonts.py",
     "check": "npm run lint && npm run typecheck && npm run test && npm run check:extension && npm run build"
   },

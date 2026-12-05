@@ -20,6 +20,24 @@ npm run build
 npm run preview
 ```
 
+## Surge (primary live app)
+
+Live at **https://neurofont.surge.sh/**.
+
+```bash
+npx surge login          # once, stores a token in ~/.netrc
+npm run deploy:surge     # build -> dist/200.html -> surge deploy
+```
+
+`npm run deploy:surge` builds with the default base (`/`), writes a `200.html`
+fallback and publishes `dist/` to `neurofont.surge.sh`. No `CNAME` is added to
+`dist`, because that file would also be served by GitHub Pages and break the
+mirror.
+
+Surge ignores `robots.txt` on `*.surge.sh` subdomains; the sitemap still points
+at the Surge origin. The static app has no API — the analyzer runs on the local
+core there.
+
 ## Docker (app + API on one origin)
 
 ```bash
@@ -42,9 +60,9 @@ Environment variables:
 
 No secret is required. `.env.example` documents the same values.
 
-## GitHub Pages
+## GitHub Pages (mirror)
 
-`.github/workflows/deploy-pages.yml` builds with `VITE_BASE=/NAAC-NeuroFont/` and publishes `dist/`.
+`.github/workflows/deploy-pages.yml` builds with `VITE_BASE=/NAAC-NeuroFont/` and publishes `dist/` as an automatic mirror. The canonical URL points at Surge, so the Pages copy is a fallback, not the advertised demo.
 
 1. Push to `main`.
 2. Repository → Settings → Pages → Source: **GitHub Actions**.

@@ -5,9 +5,10 @@
 <h1>NeuroFont</h1>
 
 <p><em>Type it. Hand it in. Then make it readable.</em><br>
-A handwriting converter and readability lab — flat, local-first, and honest about what it measures.</p>
+<strong>The homework writer for the brilliantly lazy.</strong><br>
+Paste the answer once, pick a hand, export a PDF. Then make the text easier to read — flat, local-first, and honest about what it measures.</p>
 
-<a href="https://avdh512.github.io/NAAC-NeuroFont/">
+<a href="https://neurofont.surge.sh">
   <img src="https://img.shields.io/badge/%E2%96%B6%20OPEN%20THE%20APP-FFFBEB?style=for-the-badge&logo=github&labelColor=92400E&color=D97706" height="38" alt="Open the app">
 </a>
 <a href="https://github.com/Avdh512/NAAC-NeuroFont">
@@ -26,6 +27,7 @@ A handwriting converter and readability lab — flat, local-first, and honest ab
 ![Coverage](https://img.shields.io/badge/coverage-95.6%25%20lines-166534?style=for-the-badge)
 ![Fonts](https://img.shields.io/badge/fonts-10%20%7C%20SIL%20OFL%201.1-57534E?style=for-the-badge)
 ![Node](https://img.shields.io/badge/node-%E2%89%A520.19-339933?style=for-the-badge&logo=node.js&logoColor=white)
+![Homework mode](https://img.shields.io/badge/homework%20mode-for%20the%20brilliantly%20lazy-D97706?style=for-the-badge)
 
 <br>
 
@@ -87,7 +89,21 @@ A handwriting converter and readability lab — flat, local-first, and honest ab
 
 </div>
 
+## 🛋️ Homework mode (for the brilliantly lazy)
+
+Three steps. No signup. No hand cramp.
+
+1. **Paste the answer** into the studio.
+2. **Pick a hand, ink and paper** — Caveat if you want plausible chaos, Patrick Hand if the teacher must actually read it.
+3. **Set the date and download the PDF.** Multi-page works; the page is A4 or US Letter.
+
+Then, if the answer is also hard to read, switch to the reading lab and fix the sentences. Yes, we thought of that too.
+
+> This is for notes, drafts and practice. Submitting generated handwriting as your own work may break your school's rules — check before you hand it in. The lazy route should not get you expelled.
+
 ## ✍️ Why this exists
+
+Let's be honest: this started because writing pages by hand is boring. The lazy solution is to type the answer once, pick a hand, and export something that looks handwritten. The responsible version also makes the text easier to read.
 
 The 2024 NAAC project asked why making a personal, readable typeface is still so tedious. The report proposed an OCR + CNN/LSTM pipeline that learns a hand and turns it into a font. The working prototype went the other way: typed homework became a handwriting-styled image.
 
@@ -103,7 +119,7 @@ This rebuild keeps the useful, concrete product and does the unglamorous part:
 
 ## 🎨 Design system
 
-The interface is built from a **generated design system**, not an ad-hoc set of colours.
+The interface is built from a **generated design system**, not an ad-hoc set of colours. It looks like a notebook, not a dashboard.
 
 |                  |                                                                                                                           |
 | ---------------- | ------------------------------------------------------------------------------------------------------------------------- |
@@ -151,7 +167,7 @@ The design is intentionally **flat**: no glassmorphism, no blurred cards, no gra
 - Strict TypeScript, ESLint 9, Prettier, pre-commit hooks
 - Express 5 API with Zod, rate limits, security headers, OpenAPI 3.1 + Swagger UI
 - Manifest V3 extension with a per-site toggle and spacing sliders
-- Docker + Compose, GitHub Actions CI, GitHub Pages workflow
+- Docker + Compose, GitHub Actions CI, Surge deployment (GitHub Pages mirror)
 - Font pack with WOFF2, TTF, SHA-256 manifest and licence texts
 
 ## 🏗️ Architecture
@@ -204,14 +220,14 @@ flowchart LR
 | ------------------ | ------------------------------------------------------------------ |
 | UI                 | React 19, Vite 8, TypeScript 5.9, Tailwind CSS 3                   |
 | Design             | Cormorant Garamond + Atkinson Hyperlegible, paper/ink/amber tokens |
-| Routing            | React Router 7 (`HashRouter` for GitHub Pages)                     |
+| Routing            | React Router 7 (`HashRouter` for static hosts)                     |
 | Validation         | Zod 4 (shared by UI, import/export and API)                        |
 | Handwriting render | Canvas 2D; jsPDF 4 loaded lazily                                   |
 | API                | Express 5, express-rate-limit, Swagger UI                          |
 | Tests              | Vitest 5, Testing Library, SuperTest                               |
 | Quality            | ESLint 9, Prettier 3, strict TS, pre-commit                        |
 | Fonts              | 10 faces, SIL OFL 1.1, WOFF2 + TTF                                 |
-| Deploy             | GitHub Pages (web), Docker (web + API)                             |
+| Deploy             | Surge (web), GitHub Pages mirror, Docker (web + API)               |
 
 ## 🚀 Quick start
 
@@ -234,6 +250,16 @@ Run both:
 ```bash
 npm run dev:full
 ```
+
+### Live
+
+**https://neurofont.surge.sh/** — the Surge deployment is the primary demo.
+
+```bash
+npm run deploy:surge     # build + 200.html + surge publish
+```
+
+GitHub Pages still deploys automatically as a mirror. The canonical URL in the app points at Surge.
 
 ### Docker — web + API on one origin
 
@@ -345,7 +371,7 @@ Not published to a store. See [`extension/README.md`](extension/README.md).
 - [x] Readability engine, profiles, contrast checker, 10-point audit
 - [x] Paper-and-ink design system + AA token tests
 - [x] REST API, extension, CI, Docker, docs, tests
-- [x] GitHub Pages deploy workflow
+- [x] Surge deployment + GitHub Pages mirror
 - [ ] axe-core/Pa11y gate in CI + a screen-reader test matrix
 - [ ] Selectable, vector-text PDF export
 - [ ] Persist custom fonts in IndexedDB (opt-in) instead of session-only

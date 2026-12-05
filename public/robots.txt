@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://avdh512.github.io/NAAC-NeuroFont/sitemap.xml
+Sitemap: https://neurofont.surge.sh/sitemap.xml

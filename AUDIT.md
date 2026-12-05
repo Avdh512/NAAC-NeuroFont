@@ -150,7 +150,7 @@ The notebooks explore speech-to-text and text-to-handwriting with PIL, Matplotli
 | REST API with Zod validation, rate limits, OpenAPI, Swagger, security headers                   | **Done**                                                              |
 | Dockerfile + Compose, one command                                                               | **Done**                                                              |
 | GitHub Actions CI (format, lint, typecheck, extension check, coverage, build, research)         | **Done**                                                              |
-| GitHub Pages deployment (web app)                                                               | **Done — live at avdh512.github.io/NAAC-NeuroFont**                   |
+| Surge deployment (web app) + GitHub Pages mirror                                                | **Done — live at neurofont.surge.sh**                                 |
 | MIT + OFL boundaries, CONTRIBUTING, CoC, SECURITY, CHANGELOG, templates                         | **Done**                                                              |
 | README, AUDIT, architecture, API, accessibility, handwriting, research, deployment, legacy docs | **Done**                                                              |
 | Browser extension (MV3) with per-site toggle and spacing sliders                                | **Done, manual install only**                                         |
@@ -166,7 +166,7 @@ The notebooks explore speech-to-text and text-to-handwriting with PIL, Matplotli
 
 ## 5. Still not done — no silent drops
 
-1. **The web app is deployed; the API is not.** GitHub Pages serves the static app (no `/api`), so the analyzer uses the local core there. The Express API still runs from Docker/local only.
+1. **The web app is deployed; the API is not.** Surge serves the static app (no `/api`), with GitHub Pages as an automatic mirror, so the analyzer uses the local core there. The Express API still runs from Docker/local only.
 2. **No human reading-speed/comprehension study.** The protocol is documented in `research/protocol.md`; no data was collected and no claim is made.
 3. **No OCR/CNN/LSTM handwriting-to-font generator.** That remains the research direction from the 2024 report. Turning a person's handwriting into a font is a different pipeline from the studio and was not built.
 4. **No axe-core/Pa11y in CI.** Lighthouse manual spot check scored 100 for accessibility; automated a11y gates are on the roadmap.
@@ -190,4 +190,4 @@ The notebooks explore speech-to-text and text-to-handwriting with PIL, Matplotli
 - Lighthouse on the production build (Express serving `dist/`): accessibility 100, best practices 100, SEO 100. The SEO score initially flagged a missing valid `robots.txt`; `public/robots.txt` and `public/sitemap.xml` were added and the audit re-run to 100.
 - Multi-page export verified: 768 words → 95 lines → 4 A4 pages, 1.2 MB PDF, four embedded page images.
 - Docker build not run on this machine (Docker is not installed); the image is unverified. This is listed as a follow-up.
-- GitHub Pages deployment verified live on 2026-12-05; the static app loads and routes work.
+- Surge deployment verified live on 2026-12-05 (https://neurofont.surge.sh/), with the GitHub Pages workflow still passing as a mirror.
