@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: Lint · typecheck · test · build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Format check
+        run: npm run format:check
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Extension manifest check
+        run: node scripts/check-extension.mjs
+
+      - name: Tests + coverage
+        run: npm run coverage
+
+      - name: Upload coverage
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage
+          path: coverage/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Build
+        run: npm run build
+        env:
+          VITE_BASE: /NAAC-NeuroFont/
+
+  research:
+    name: Font metrics script
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+
+      - name: Install fontTools
+        run: pip install -r research/requirements.txt
+
+      - name: Measure bundled fonts
+        run: python research/measure_fonts.py --out "$RUNNER_TEMP/research-out"
+
+      - name: Verify outputs
+        run: |
+          test -s "$RUNNER_TEMP/research-out/font-metrics.csv"
+          test -s "$RUNNER_TEMP/research-out/chars-per-line.svg"
+          echo "Research outputs generated."

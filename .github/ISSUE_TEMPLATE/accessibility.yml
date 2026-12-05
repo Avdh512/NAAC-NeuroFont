@@ -1,0 +1,52 @@
+name: Accessibility issue
+description: Keyboard, screen reader, contrast, zoom, motion, or readability barrier.
+title: '[a11y] '
+labels: ['accessibility', 'needs triage']
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Accessibility bugs are treated as normal bugs. Please do not include personal text samples.
+  - type: dropdown
+    id: criterion
+    attributes:
+      label: Closest WCAG 2.2 area
+      options:
+        - Contrast / colour
+        - Keyboard / focus
+        - Screen reader / semantics
+        - Zoom / reflow / text spacing
+        - Motion
+        - Canvas / non-text content
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: barrier
+    attributes:
+      label: What is the barrier?
+      description: Describe the task you could not complete, not just the CSS.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps and assistive technology
+      placeholder: |
+        1. Page: /analyzer
+        2. NVDA 2025.1 + Firefox, 200% zoom
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: Expected outcome
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I tried keyboard-only navigation
+        - label: I tried reducing motion in the OS settings
+        - label: I tried browser zoom at 200%

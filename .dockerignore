@@ -1,0 +1,16 @@
+node_modules
+dist
+coverage
+.git
+.github
+legacy
+assets
+tests
+research/out
+extension
+*.md
+!README.md
+.env
+.env.*
+Dockerfile
+docker-compose.yml
