@@ -67,8 +67,8 @@ The last local run:
 - **Sound** −14.2 LUFS integrated, −1.5 dBTP, 2.8 LU range.
 - **Pacing** no dead beat over 3 s.
 - **Render** deterministic; frame review passes.
-- **Transcript** checked with the Whisper-family ASR in Hex's model stack;
-  output in `napoleon-a6/voice/transcript.txt`.
+- **Transcript** checked with faster-whisper `small.en` (the Whisper family
+  Hex ships); output in `napoleon-a6/voice/transcript.txt`.
 
 ## Honest limits
 
