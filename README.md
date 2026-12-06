@@ -365,6 +365,21 @@ chrome://extensions → Developer mode → Load unpacked → select extension/
 
 Not published to a store. See [`extension/README.md`](extension/README.md).
 
+## 🎬 Motion experiment
+
+A 60-second A6 “Amber Noir” cut, drawn entirely in code: **30 shots × 2 s**, a
+hook inside the first 3 seconds, one narrator, one page.
+
+<a href="video/napoleon-a6/renders/napoleon-1812.mp4"><img src="video/napoleon-a6/renders/poster.jpg" width="300" alt="NAPOLEON 1812 poster: amber 600,000 over a plum campaign map"></a>
+
+**[Watch NAPOLEON 1812](video/napoleon-a6/renders/napoleon-1812.mp4)** ·
+[style brief](video/A6-STYLE.md) · [provenance](video/PROVENANCE.md) ·
+[shot list](video/napoleon-a6/README.md)
+
+It is a separate motion study, not part of the handwriting app. The A6 style
+brief is adapted from [`kaomei/stickman-video-director`](https://github.com/kaomei/stickman-video-director)
+(MIT); every frame, the score and the captions in this cut are original.
+
 ## 🗺️ Roadmap
 
 - [x] Rebuild the handwriting converter with open fonts and multi-page PDF

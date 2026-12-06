@@ -13,3 +13,15 @@ npm-debug.log*
 .venv/
 __pycache__/
 *.pyc
+
+# Motion experiment build artefacts (keep the delivery MP4s, posters and SRT)
+video/napoleon-a6/frames/
+video/napoleon-a6/review/
+video/napoleon-a6/index.html
+video/napoleon-a6/audio/*.wav
+video/napoleon-a6/voice/*.mp3
+video/napoleon-a6/voice/*.wav
+video/napoleon-a6/renders/final.mp4
+video/napoleon-a6/renders/final-captions.mp4
+video/napoleon-a6/renders/audio*.wav
+video/napoleon-a6/renders/stem-*.wav

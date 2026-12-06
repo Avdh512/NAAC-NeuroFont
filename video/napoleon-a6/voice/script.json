@@ -1,0 +1,199 @@
+{
+  "voice": "en-US-BrianNeural",
+  "lead": 0.35,
+  "tail": 1.2,
+  "lines": [
+    {
+      "id": "l01",
+      "target": 0.55,
+      "after": 0.1,
+      "text": "Napoleon marched six hundred thousand men east."
+    },
+    {
+      "id": "l02",
+      "target": 2.15,
+      "after": 0.1,
+      "text": "One order. One army."
+    },
+    {
+      "id": "l03",
+      "target": 4.15,
+      "after": 0.1,
+      "text": "June 1812. The Niemen."
+    },
+    {
+      "id": "l04",
+      "target": 6.7,
+      "after": 0.1,
+      "text": "No enemy."
+    },
+    {
+      "id": "l05",
+      "target": 7.8,
+      "after": 0.1,
+      "text": "Only heat and distance."
+    },
+    {
+      "id": "l06",
+      "target": 9.6,
+      "after": 0.1,
+      "text": "Moscow was in sight."
+    },
+    {
+      "id": "l07",
+      "target": 11.5,
+      "after": 0.1,
+      "text": "Borodino cost tens of thousands."
+    },
+    {
+      "id": "l08",
+      "target": 13.5,
+      "after": 0.1,
+      "text": "Then Moscow stood empty."
+    },
+    {
+      "id": "l09",
+      "target": 15.5,
+      "after": 0.1,
+      "text": "Moscow burned."
+    },
+    {
+      "id": "l10",
+      "target": 17.5,
+      "after": 0.1,
+      "text": "Napoleon waited five weeks for peace."
+    },
+    {
+      "id": "l11",
+      "target": 19.5,
+      "after": 0.1,
+      "text": "It never came."
+    },
+    {
+      "id": "l12",
+      "target": 21.55,
+      "after": 0.1,
+      "text": "October brought the first snow."
+    },
+    {
+      "id": "l13",
+      "target": 23.55,
+      "after": 0.1,
+      "text": "The retreat became hunger."
+    },
+    {
+      "id": "l14",
+      "target": 25.55,
+      "after": 0.1,
+      "text": "Horses died. Cannons were abandoned."
+    },
+    {
+      "id": "l15",
+      "target": 27.55,
+      "after": 0.1,
+      "text": "The Berezina."
+    },
+    {
+      "id": "l16",
+      "target": 28.55,
+      "after": 0.1,
+      "text": "One bridge."
+    },
+    {
+      "id": "l17",
+      "target": 29.55,
+      "after": 0.1,
+      "text": "Way out."
+    },
+    {
+      "id": "l18",
+      "target": 30.6,
+      "after": 0.1,
+      "text": "Thousands left behind."
+    },
+    {
+      "id": "l19",
+      "target": 31.9,
+      "after": 0.1,
+      "text": "One in six returned."
+    },
+    {
+      "id": "l20",
+      "target": 33.55,
+      "after": 0.1,
+      "text": "The empire never recovered."
+    },
+    {
+      "id": "l21",
+      "target": 35.55,
+      "after": 0.1,
+      "text": "Two years later, Napoleon was exiled to Elba."
+    },
+    {
+      "id": "l22",
+      "target": 37.55,
+      "after": 0.1,
+      "text": "He escaped."
+    },
+    {
+      "id": "l23",
+      "target": 39.55,
+      "after": 0.1,
+      "text": "He raised another army."
+    },
+    {
+      "id": "l24",
+      "target": 41.55,
+      "after": 0.1,
+      "text": "Waterloo. One day."
+    },
+    {
+      "id": "l25",
+      "target": 43.55,
+      "after": 0.1,
+      "text": "Died in exile."
+    },
+    {
+      "id": "l26",
+      "target": 45.55,
+      "after": 0.1,
+      "text": "The lesson survived."
+    },
+    {
+      "id": "l27",
+      "target": 47.55,
+      "after": 0.1,
+      "text": "Armies lose to distance."
+    },
+    {
+      "id": "l28",
+      "target": 49.55,
+      "after": 0.1,
+      "text": "Or the calendar."
+    },
+    {
+      "id": "l29",
+      "target": 51.55,
+      "after": 0.1,
+      "text": "Napoleon lost to winter."
+    },
+    {
+      "id": "l30",
+      "target": 53.55,
+      "after": 0.1,
+      "text": "The throne stood empty."
+    },
+    {
+      "id": "l31",
+      "target": 55.55,
+      "after": 0.1,
+      "text": "Snow waits."
+    },
+    {
+      "id": "l32",
+      "target": 57.55,
+      "after": 0.1,
+      "text": "Winter won."
+    }
+  ]
+}

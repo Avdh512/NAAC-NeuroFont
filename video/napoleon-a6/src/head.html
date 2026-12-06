@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Napoleon 1812 · Amber Noir</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #080508; overflow: hidden; }
+  body { display: flex; align-items: center; justify-content: center; }
+  canvas { height: min(100vh, calc(100vw * 9 / 16)); width: auto; aspect-ratio: 9 / 16; display: block; cursor: pointer; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+"use strict";
+// =====================================================================
+//  NAPOLEON · 1812 — a 60-second A6 "Amber Noir" cut.
+//  30 shots × 2.0s, hard cuts. Hook lands inside the first 3 seconds.
+//  All picture is drawn in code; the narration is a separate Brian track.
+// =====================================================================
+const FPS = 24, W = 1080, H = 1920;
+const BPM = 60, BEAT = 1.0;
+const DURATION = 60.0;
+const NFRAMES = Math.round(DURATION * FPS);
+const LOOP_T = NFRAMES / FPS;
+const SAFE = { top: 220, bottom: 420, right: 100 };
+const CX = W / 2;
+
+const TITLES = [
+  '600,000 men', 'One order', 'The Niemen', 'No enemy', 'Heat, dust, distance',
+  'Moscow in sight', 'Borodino', 'An empty city', 'Moscow burns', 'Five weeks',
+  'No peace', 'First snow', 'The hunger march', 'Horses die', 'The Berezina',
+  'The far bank', 'One in six', 'The empire cracks', 'Elba', 'He escapes',
+  'Another army', 'Waterloo', 'Saint Helena', 'The lesson', 'Distance',
+  'A calendar', 'Winter', 'The empty throne', 'It only waits', 'The winter won',
+];
+
+const SHOT_LIST = [
+  [0.0,  'hook'],
+  [2.0,  'order'],
+  [4.0,  'cross'],
+  [6.0,  'empty'],
+  [8.0,  'dust'],
+  [10.0, 'moscow'],
+  [12.0, 'borodino'],
+  [14.0, 'emptycity'],
+  [16.0, 'fire'],
+  [18.0, 'wait'],
+  [20.0, 'silence'],
+  [22.0, 'snow'],
+  [24.0, 'hunger'],
+  [26.0, 'horses'],
+  [28.0, 'berezina'],
+  [30.0, 'farbank'],
+  [32.0, 'sixth'],
+  [34.0, 'empire'],
+  [36.0, 'elba'],
+  [38.0, 'escape'],
+  [40.0, 'rally'],
+  [42.0, 'waterloo'],
+  [44.0, 'rock'],
+  [46.0, 'myth'],
+  [48.0, 'distance'],
+  [50.0, 'calendar'],
+  [52.0, 'winter'],
+  [54.0, 'throne'],
+  [56.0, 'hourglass'],
+  [58.0, 'payoff'],
+];
+
+const SCENE = {
+  hook: sceneHook, order: sceneOrder, cross: sceneCross, empty: sceneEmpty, dust: sceneDust,
+  moscow: sceneMoscow, borodino: sceneBorodino, emptycity: sceneEmptyCity, fire: sceneFire,
+  wait: sceneWait, silence: sceneSilence, snow: sceneSnow, hunger: sceneHunger,
+  horses: sceneHorses, berezina: sceneBerezina, farbank: sceneFarBank, sixth: sceneSixth,
+  empire: sceneEmpire, elba: sceneElba, escape: sceneEscape, rally: sceneRally,
+  waterloo: sceneWaterloo, rock: sceneRock, myth: sceneMyth, distance: sceneDistance,
+  calendar: sceneCalendar, winter: sceneWinter, throne: sceneThrone, hourglass: sceneHourglass,
+  payoff: scenePayoff,
+};
+
+const ERA_LIST = SHOT_LIST.map(([t0, key], i) => [
+  t0,
+  i + 1 < SHOT_LIST.length ? SHOT_LIST[i + 1][0] : DURATION,
+  () => SCENE[key](),
+]);
+const SHOTS = SHOT_LIST.map(([t0, key], i) => {
+  const t1 = i + 1 < SHOT_LIST.length ? SHOT_LIST[i + 1][0] : DURATION;
+  return { id: i + 1, key, era: i, t0, t1, title: TITLES[i] };
+});
+
+const TIMELINE = {
+  width: W, height: H, fps: FPS, bpm: BPM, duration: DURATION, frames: NFRAMES, loop: LOOP_T,
+  safe: SAFE, format: 'A6 amber-noir · 30 × 2s hard cuts', shots: SHOTS,
+  cuts: SHOT_LIST.slice(1).map(([t0]) => t0),
+  morphs: [], cues: {},
+  acts: [
+    { name: '1 The army', role: 'build', t0: 0.0, t1: 20.0 },
+    { name: '2 The winter', role: 'turn', t0: 20.0, t1: 42.0 },
+    { name: '3 The lesson', role: 'payoff', t0: 42.0, t1: 60.0 },
+  ],
+  board: [
+    { t: 1.0,  title: 'the hook: 600,000', sound: 'low taiko + map drone', next: 'cut: one order' },
+    { t: 5.0,  title: 'the crossing', sound: 'river wash', next: 'cut: empty road' },
+    { t: 11.0, title: 'Moscow in sight', sound: 'bell', next: 'cut: battle smoke' },
+    { t: 17.0, title: 'the fire', sound: 'crackle + low boom', next: 'cut: the wait' },
+    { t: 23.0, title: 'first snow', sound: 'wind, hush', next: 'cut: hunger march' },
+    { t: 29.0, title: 'the Berezina', sound: 'ice crack', next: 'cut: far bank' },
+    { t: 33.0, title: 'one in six', sound: 'the dots fall', next: 'cut: cracked map' },
+    { t: 45.0, title: 'Saint Helena', sound: 'sea + lone gull', next: 'cut: the myth' },
+    { t: 53.0, title: 'a calendar', sound: 'paper turns', next: 'cut: winter' },
+    { t: 59.0, title: 'the winter won', sound: 'final low chord', next: 'end' },
+  ],
+  narration: (typeof VOICE !== 'undefined' ? VOICE.lines : []).map((l) => ({ t0: l.t0, t1: l.t1, text: l.text })),
+};
+window.TIMELINE = TIMELINE;

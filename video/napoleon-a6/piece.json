@@ -1,0 +1,20 @@
+{
+  "name": "napoleon-a6",
+  "title": "Napoleon 1812 · The Winter That Won",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 24,
+    "bpm": 60,
+    "duration": 60.0,
+    "frames": 1440
+  },
+  "storyFormat": "A6 Amber Noir · 30 hard cuts, every shot 2.0s, hook inside 3s",
+  "style": "amber-noir",
+  "review": {
+    "safe": { "top": 220, "bottom": 420, "right": 100 },
+    "refs": {}
+  },
+  "music": { "file": "audio/score.wav", "start": 0, "gain": 0, "fade": 0.3 },
+  "voice": { "file": "voice/voice.wav", "music": -13, "gain": 0 }
+}

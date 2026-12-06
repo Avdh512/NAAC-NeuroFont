@@ -7,7 +7,16 @@ import jsxA11y from 'eslint-plugin-jsx-a11y';
 
 export default tseslint.config(
   {
-    ignores: ['dist', 'coverage', 'node_modules', 'legacy', 'extension', 'public', 'research/out'],
+    ignores: [
+      'dist',
+      'coverage',
+      'node_modules',
+      'legacy',
+      'extension',
+      'public',
+      'research/out',
+      'video',
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,

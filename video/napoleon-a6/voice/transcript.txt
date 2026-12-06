@@ -1,0 +1,32 @@
+Whisper small.en transcript of voice/voice.wav
+(faster-whisper 1.2.1; the same Whisper model family Hex ships)
+
+ 0.00- 3.08  Napoleon marched 600,000 men east.
+ 3.48- 6.16  One order, one army, June 1812.
+ 6.66- 9.08  The Niemen, no enemy, only heat and distance.
+10.14-10.72  Moscow was in sight.
+11.84-13.30  Borodino cost tens of thousands.
+13.68-14.86  Then Moscow stood empty.
+15.62-16.30  Moscow burned.
+17.54-19.40  Napoleon waited five weeks for peace.
+19.80-20.38  It never came.
+21.78-23.00  October brought the first snow.
+23.74-24.68  The retreat became hunger.
+25.96-26.30  Horses died.
+26.98-27.60  Cannons were abandoned.
+28.00-29.36  The Berezina, one bridge,
+29.36-30.24  way out.
+31.10-31.78  Thousands left behind.
+32.20-33.04  One in six returned.
+33.74-34.88  The Empire never recovered.
+35.78-38.02  Two years later, Napoleon was exiled to Elba.
+38.32-38.76  He escaped.
+39.74-40.70  He raised another army.
+42.06-44.42  Waterloo, one day, died in exile.
+45.64-46.50  The lesson survived.
+47.84-48.74  Armies lose to distance.
+49.74-50.26  Or the calendar.
+51.62-52.86  Napoleon lost to winter.
+53.58-54.74  The throne stood empty.
+55.76-56.22  Snow waits.
+57.32-58.22  Winter 1.
